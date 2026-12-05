@@ -70,3 +70,4 @@
 .survey-location-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
 .survey-location select:disabled { opacity:.64; }
 @media(max-width:390px) { .survey-location-fields { grid-template-columns:1fr; gap:8px; } }
+.survey-department { grid-column:1/-1; }

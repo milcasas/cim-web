@@ -15,6 +15,7 @@ const questions = [
   { title: "¿Cuándo quieres empezar tu diseño?", options: ["Lo más antes posible", "Dos meses", "Tres meses"] },
   { title: "¿Cuándo quieres empezar tu obra?", options: ["Dos meses", "Tres meses", "Un año"] },
 ]
+const departments = [...new Set(peruProvinces.map(item => item.region))].sort((a, b) => a.localeCompare(b, "es"))
 const countryNames = new Intl.DisplayNames(["es"], { type: "region" })
 const countries = getCountries().map(code => ({
   code,
@@ -30,13 +31,15 @@ export function ProjectSurvey() {
   const [other, setOther] = useState("")
   const [contact, setContact] = useState({ first: "", last: "", dni: "", phone: "", email: "" })
   const [country, setCountry] = useState<CountryCode>("PE")
+  const [department, setDepartment] = useState("")
   const [province, setProvince] = useState("")
   const [district, setDistrict] = useState("")
   const [seller, setSeller] = useState(salesNumbers[0].value)
   const [error, setError] = useState("")
   const [link, setLink] = useState("")
   const heading = useRef<HTMLHeadingElement>(null)
-  const selectedProvince = peruProvinces.find(item => item.code === province)
+  const provinces = peruProvinces.filter(item => item.region === department)
+  const selectedProvince = provinces.find(item => item.code === province)
   const selectedDistrict = selectedProvince?.districts.find(item => item.code === district)
   const question = questions[step]
   const selectedCountry = countries.find(item => item.code === country)!
@@ -71,7 +74,7 @@ export function ProjectSurvey() {
     }
 
     if (country === "PE" && (!selectedProvince || !selectedDistrict)) {
-      setError("Selecciona la provincia y el distrito del proyecto.")
+      setError("Selecciona el departamento, la provincia y el distrito del proyecto.")
       return
     }
 
@@ -83,7 +86,8 @@ export function ProjectSurvey() {
       "Inicio del diseño: " + answers[2],
       "Inicio de obra: " + answers[3],
       ...(country === "PE" && selectedProvince && selectedDistrict ? [
-        "Provincia: " + selectedProvince.name + " (" + selectedProvince.region + ")",
+        "Departamento: " + selectedProvince.region,
+        "Provincia: " + selectedProvince.name,
         "Distrito: " + selectedDistrict.name,
       ] : []),
       "",
@@ -191,15 +195,27 @@ export function ProjectSurvey() {
                   <fieldset className="survey-location">
                     <legend>Ubicación del proyecto</legend>
                     <div className="survey-location-fields">
+                      <label className="survey-field survey-department"><span id="cim-department-label">Departamento</span>
+                        <select aria-labelledby="cim-department-label" required value={department} onChange={event => {
+                          setDepartment(event.target.value)
+                          setProvince("")
+                          setDistrict("")
+                          setError("")
+                          setLink("")
+                        }}>
+                          <option value="">Selecciona un departamento</option>
+                          {departments.map(item => <option value={item} key={item}>{item}</option>)}
+                        </select>
+                      </label>
                       <label className="survey-field"><span id="cim-province-label">Provincia</span>
-                        <select aria-labelledby="cim-province-label" required value={province} onChange={event => {
+                        <select aria-labelledby="cim-province-label" required disabled={!department} value={province} onChange={event => {
                           setProvince(event.target.value)
                           setDistrict("")
                           setError("")
                           setLink("")
                         }}>
-                          <option value="">Selecciona una provincia</option>
-                          {peruProvinces.map(item => <option value={item.code} key={item.code}>{item.name} ({item.region})</option>)}
+                          <option value="">{department ? "Selecciona una provincia" : "Elige un departamento"}</option>
+                          {provinces.map(item => <option value={item.code} key={item.code}>{item.name}</option>)}
                         </select>
                       </label>
                       <label className="survey-field"><span id="cim-district-label">Distrito</span>
