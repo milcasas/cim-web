@@ -12,8 +12,7 @@ const salesNumbers = [{ value: "51915188611", label: "Ing. Gustavo" }, { value: 
 const questions = [
   { title: "¿Qué tipo de proyecto quieres?", options: ["Unifamiliar", "Multifamiliar", "Negocio", "Otro"] },
   { title: "¿Cuántos pisos tendrá?", options: ["1", "2", "3", "4 a más"] },
-  { title: "¿Cuántos metros cuadrados tiene tu terreno?", options: [] },
-  { title: "¿Tu terreno es medianero o está en esquina?", options: ["Medianera", "Esquina"] },
+  { title: "¿Cuántos metros cuadrados tiene tu terreno?", options: ["Medianera", "Esquina"], includesArea: true },
   { title: "¿Cuándo quieres empezar tu diseño?", options: ["Lo más antes posible", "Dos meses", "Tres meses"] },
   { title: "¿Cuándo quieres empezar tu obra?", options: ["Dos meses", "Tres meses", "Un año"] },
 ]
@@ -31,6 +30,7 @@ export function ProjectSurvey() {
   const [open, setOpen] = useState(true)
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState(() => questions.map(() => ""))
+  const [area, setArea] = useState("")
   const [other, setOther] = useState("")
   const [contact, setContact] = useState({ first: "", last: "", dni: "", phone: "", email: "" })
   const [country, setCountry] = useState<CountryCode>("PE")
@@ -45,7 +45,7 @@ export function ProjectSurvey() {
   const selectedProvince = provinces.find(item => item.code === province)
   const selectedDistrict = selectedProvince?.districts.find(item => item.code === district)
   const question = questions[step]
-  const isAreaQuestion = question?.options.length === 0
+  const isAreaQuestion = question?.includesArea
   const selectedCountry = countries.find(item => item.code === country)!
 
   useEffect(() => { heading.current?.focus() }, [step])
@@ -59,9 +59,8 @@ export function ProjectSurvey() {
     event.preventDefault()
     setError("")
     if (question) {
-      const answer = answers[step].trim()
-      if (isAreaQuestion && (!/^[0-9]+(?:[.,][0-9]+)?$/.test(answer) || Number(answer.replace(",", ".")) <= 0)) {
-        setError("Ingresa un área mayor a 0 m².")
+      if (isAreaQuestion) {
+        setError("Selecciona Medianera o Esquina para continuar.")
         return
       }
       if (!answers[step] || (step === 0 && answers[0] === "Otro" && !other.trim())) {
@@ -92,10 +91,10 @@ export function ProjectSurvey() {
       "",
       "Tipo de proyecto: " + (answers[0] === "Otro" ? other.trim() : answers[0]),
       "Número de pisos: " + answers[1],
-      "Área del terreno: " + answers[2].trim() + " m²",
-      "Tipo de frente: " + answers[3],
-      "Inicio del diseño: " + answers[4],
-      "Inicio de obra: " + answers[5],
+      "Área del terreno: " + area.trim() + " m²",
+      "Tipo de frente: " + answers[2],
+      "Inicio del diseño: " + answers[3],
+      "Inicio de obra: " + answers[4],
       ...(country === "PE" && selectedProvince && selectedDistrict ? [
         "Departamento: " + selectedProvince.region,
         "Provincia: " + selectedProvince.name,
@@ -139,21 +138,27 @@ export function ProjectSurvey() {
             {question ? (
               <fieldset key={step} className="survey-options" aria-label={question.title}>
                 {isAreaQuestion && (
-                  <div className="survey-other">
+                  <>
                     <label className="survey-field">Área del terreno (m²)
-                      <input inputMode="decimal" required maxLength={12} value={answers[step]} onChange={event => {
-                        const value = event.target.value
-                        setAnswers(previous => previous.map((answer, index) => index === step ? value : answer))
+                      <input id="cim-survey-area" inputMode="decimal" required maxLength={12} value={area} onChange={event => {
+                        setArea(event.target.value)
                         setError("")
                       }} />
                     </label>
-                    <button type="submit" aria-label="Confirmar área del terreno" className="survey-other-confirm"><ArrowRight size={19} aria-hidden="true" /></button>
-                  </div>
+                    <p className="survey-description" id="cim-survey-front">¿Tu terreno es medianero o está en esquina?</p>
+                  </>
                 )}
                 {question.options.map(option => (
                   <button type="button" key={option} className="survey-option"
+                    aria-describedby={isAreaQuestion ? "cim-survey-front" : undefined}
                     data-selected={answers[step] === option}
                     onClick={() => {
+                      const areaValue = area.trim()
+                      if (isAreaQuestion && (!/^[0-9]+(?:[.,][0-9]+)?$/.test(areaValue) || Number(areaValue.replace(",", ".")) <= 0)) {
+                        setError("Ingresa un área mayor a 0 m².")
+                        document.getElementById("cim-survey-area")?.focus()
+                        return
+                      }
                       setAnswers(previous => previous.map((answer, index) => index === step ? option : answer))
                       setError("")
                       if (step !== 0 || option !== "Otro") setStep(step + 1)
