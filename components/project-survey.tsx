@@ -12,9 +12,12 @@ const salesNumbers = [{ value: "51915188611", label: "Ing. Gustavo" }, { value: 
 const questions = [
   { title: "¿Qué tipo de proyecto quieres?", options: ["Unifamiliar", "Multifamiliar", "Negocio", "Otro"] },
   { title: "¿Cuántos pisos tendrá?", options: ["1", "2", "3", "4 a más"] },
+  { title: "¿Cuántos metros cuadrados tiene tu terreno?", options: [] },
+  { title: "¿Tu terreno es medianero o está en esquina?", options: ["Medianera", "Esquina"] },
   { title: "¿Cuándo quieres empezar tu diseño?", options: ["Lo más antes posible", "Dos meses", "Tres meses"] },
   { title: "¿Cuándo quieres empezar tu obra?", options: ["Dos meses", "Tres meses", "Un año"] },
 ]
+const totalSteps = questions.length + 1
 const departments = [...new Set(peruProvinces.map(item => item.region))].sort((a, b) => a.localeCompare(b, "es"))
 const countryNames = new Intl.DisplayNames(["es"], { type: "region" })
 const countries = getCountries().map(code => ({
@@ -27,7 +30,7 @@ export function ProjectSurvey() {
   const router = useRouter()
   const [open, setOpen] = useState(true)
   const [step, setStep] = useState(0)
-  const [answers, setAnswers] = useState(["", "", "", ""])
+  const [answers, setAnswers] = useState(() => questions.map(() => ""))
   const [other, setOther] = useState("")
   const [contact, setContact] = useState({ first: "", last: "", dni: "", phone: "", email: "" })
   const [country, setCountry] = useState<CountryCode>("PE")
@@ -42,6 +45,7 @@ export function ProjectSurvey() {
   const selectedProvince = provinces.find(item => item.code === province)
   const selectedDistrict = selectedProvince?.districts.find(item => item.code === district)
   const question = questions[step]
+  const isAreaQuestion = question?.options.length === 0
   const selectedCountry = countries.find(item => item.code === country)!
 
   useEffect(() => { heading.current?.focus() }, [step])
@@ -55,6 +59,11 @@ export function ProjectSurvey() {
     event.preventDefault()
     setError("")
     if (question) {
+      const answer = answers[step].trim()
+      if (isAreaQuestion && (!/^[0-9]+(?:[.,][0-9]+)?$/.test(answer) || Number(answer.replace(",", ".")) <= 0)) {
+        setError("Ingresa un área mayor a 0 m².")
+        return
+      }
       if (!answers[step] || (step === 0 && answers[0] === "Otro" && !other.trim())) {
         setError(answers[step] === "Otro" ? "Especifica el tipo de proyecto." : "Selecciona una respuesta para continuar.")
         return
@@ -83,8 +92,10 @@ export function ProjectSurvey() {
       "",
       "Tipo de proyecto: " + (answers[0] === "Otro" ? other.trim() : answers[0]),
       "Número de pisos: " + answers[1],
-      "Inicio del diseño: " + answers[2],
-      "Inicio de obra: " + answers[3],
+      "Área del terreno: " + answers[2].trim() + " m²",
+      "Tipo de frente: " + answers[3],
+      "Inicio del diseño: " + answers[4],
+      "Inicio de obra: " + answers[5],
       ...(country === "PE" && selectedProvince && selectedDistrict ? [
         "Departamento: " + selectedProvince.region,
         "Provincia: " + selectedProvince.name,
@@ -115,18 +126,30 @@ export function ProjectSurvey() {
             <span>CIM DESIGN STUDIO</span>
             <Dialog.Close className="survey-close" aria-label="Cerrar encuesta"><X size={21} /></Dialog.Close>
           </header>
-          <div className="survey-progress" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin={0} aria-valuemax={5} aria-valuenow={step + 1}>
-            {Array.from({ length: 5 }, (_, index) => <span key={index} data-active={index <= step} />)}
+          <div className="survey-progress" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin={0} aria-valuemax={totalSteps} aria-valuenow={step + 1}>
+            {Array.from({ length: totalSteps }, (_, index) => <span key={index} data-active={index <= step} />)}
           </div>
-          <p className="survey-step">PASO {step + 1} DE 5</p>
+          <p className="survey-step">PASO {step + 1} DE {totalSteps}</p>
           <Dialog.Title ref={heading} tabIndex={-1}>{question?.title ?? "¿Cómo te contactamos?"}</Dialog.Title>
           <Dialog.Description className="survey-description">{question
-            ? (step === 0 ? "Cuéntanos qué tienes en mente para empezar a conversar." : "Elige la opción que mejor se ajuste a tu proyecto.")
+            ? (isAreaQuestion ? "Puedes indicar un área aproximada." : step === 0 ? "Cuéntanos qué tienes en mente para empezar a conversar." : "Elige la opción que mejor se ajuste a tu proyecto.")
             : "Reuniremos tus datos y respuestas en un mensaje de WhatsApp para el equipo de CIM."}</Dialog.Description>
 
           <form onSubmit={submit}>
             {question ? (
               <fieldset key={step} className="survey-options" aria-label={question.title}>
+                {isAreaQuestion && (
+                  <div className="survey-other">
+                    <label className="survey-field">Área del terreno (m²)
+                      <input inputMode="decimal" required maxLength={12} value={answers[step]} onChange={event => {
+                        const value = event.target.value
+                        setAnswers(previous => previous.map((answer, index) => index === step ? value : answer))
+                        setError("")
+                      }} />
+                    </label>
+                    <button type="submit" aria-label="Confirmar área del terreno" className="survey-other-confirm"><ArrowRight size={19} aria-hidden="true" /></button>
+                  </div>
+                )}
                 {question.options.map(option => (
                   <button type="button" key={option} className="survey-option"
                     data-selected={answers[step] === option}
