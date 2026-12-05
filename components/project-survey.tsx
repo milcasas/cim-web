@@ -109,7 +109,7 @@ export function ProjectSurvey() {
     ].join("\n")
     const url = "https://wa.me/" + seller + "?text=" + encodeURIComponent(message)
     setLink(url)
-    window.open(url, "_blank", "noopener,noreferrer")
+    window.location.assign(url)
   }
 
   return (
@@ -272,7 +272,7 @@ export function ProjectSurvey() {
               {!question && <button className="survey-next" type="submit">Abrir WhatsApp <ArrowUpRight size={17} /></button>}
             </footer>
             {!question && <p className="survey-hint">Confirma el envío desde WhatsApp. CIM recibe tus respuestas al enviar el mensaje.</p>}
-            {link && <p className="survey-hint" role="status">¿No se abrió WhatsApp? <a href={link} target="_blank" rel="noopener noreferrer">Abrir el mensaje preparado</a></p>}
+            {link && <p className="survey-hint" role="status">¿No se abrió WhatsApp? <a href={link}>Abrir el mensaje preparado</a></p>}
           </form>
         </Dialog.Content>
       </Dialog.Portal>
