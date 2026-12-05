@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react"
 
 const salesNumbers = [{ value: "51915188611", label: "Ing. Gustavo" }, { value: "51960240708", label: "Ing. Jesús" }]
 const questions = [
-  { title: "¿Qué tipo de vivienda quieres?", options: ["Multifamiliar", "Unifamiliar", "Otros"] },
+  { title: "¿Qué tipo de proyecto quieres?", options: ["Unifamiliar", "Multifamiliar", "Negocio", "Otro"] },
   { title: "¿Cuántos pisos tendrá?", options: ["1", "2", "3", "4 a más"] },
   { title: "¿Cuándo quieres empezar tu diseño?", options: ["Lo más antes posible", "Dos meses", "Tres meses"] },
   { title: "¿Cuándo quieres empezar tu obra?", options: ["Dos meses", "Tres meses", "Un año"] },
@@ -52,8 +52,8 @@ export function ProjectSurvey() {
     event.preventDefault()
     setError("")
     if (question) {
-      if (!answers[step] || (step === 0 && answers[0] === "Otros" && !other.trim())) {
-        setError(answers[step] === "Otros" ? "Especifica el tipo de vivienda." : "Selecciona una respuesta para continuar.")
+      if (!answers[step] || (step === 0 && answers[0] === "Otro" && !other.trim())) {
+        setError(answers[step] === "Otro" ? "Especifica el tipo de proyecto." : "Selecciona una respuesta para continuar.")
         return
       }
       setStep(step + 1)
@@ -78,7 +78,7 @@ export function ProjectSurvey() {
     const message = [
       "Hola, CIM. Quiero conversar sobre mi proyecto.",
       "",
-      "Tipo de vivienda: " + (answers[0] === "Otros" ? other.trim() : answers[0]),
+      "Tipo de proyecto: " + (answers[0] === "Otro" ? other.trim() : answers[0]),
       "Número de pisos: " + answers[1],
       "Inicio del diseño: " + answers[2],
       "Inicio de obra: " + answers[3],
@@ -129,18 +129,18 @@ export function ProjectSurvey() {
                     onClick={() => {
                       setAnswers(previous => previous.map((answer, index) => index === step ? option : answer))
                       setError("")
-                      if (step !== 0 || option !== "Otros") setStep(step + 1)
+                      if (step !== 0 || option !== "Otro") setStep(step + 1)
                       else requestAnimationFrame(() => document.getElementById("cim-survey-other")?.focus())
                     }}>
                     <span>{option}</span><ArrowRight size={17} aria-hidden="true" />
                   </button>
                 ))}
-                {step === 0 && answers[0] === "Otros" && (
+                {step === 0 && answers[0] === "Otro" && (
                   <div className="survey-other">
-                    <label className="survey-field">Especifica el tipo de vivienda
+                    <label className="survey-field">Especifica el tipo de proyecto
                       <input id="cim-survey-other" value={other} onChange={event => setOther(event.target.value)} required maxLength={120} />
                     </label>
-                    <button type="submit" aria-label="Confirmar tipo de vivienda" className="survey-other-confirm"><ArrowRight size={19} aria-hidden="true" /></button>
+                    <button type="submit" aria-label="Confirmar tipo de proyecto" className="survey-other-confirm"><ArrowRight size={19} aria-hidden="true" /></button>
                   </div>
                 )}
               </fieldset>
