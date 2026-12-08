@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Cotiza tu proyecto</title>
+<style>
+  html, body, #effect { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+</style>
+<div id="effect"></div>
+<script type="module">
+var et=e=>structuredClone(e);function je(e,t={}){let a=e.settingsSchema.properties,n=Object.keys(t).find(o=>!Object.hasOwn(a,o));if(n)throw new RangeError(`Unsupported setting: ${n}`);let s={...et(e.defaults),...et(t)};for(let[o,c]of Object.entries(a)){let r=s[o];if(c.enum&&!c.enum.includes(r))throw new RangeError(`Unsupported ${o}`);if(c.type==="boolean"&&typeof r!="boolean")throw new RangeError(`Invalid ${o}`);if(c.type==="string"&&typeof r!="string")throw new RangeError(`Invalid ${o}`);if(c.type==="number"&&(!Number.isFinite(r)||r<(c.minimum??-1/0)||r>(c.maximum??1/0)))throw new RangeError(`Invalid ${o}`);if(c.pattern&&!new RegExp(c.pattern).test(r))throw new RangeError(`Invalid ${o}`);c.maxLength!==void 0&&(s[o]=r.slice(0,c.maxLength))}return s}var tt="48-liquid-send-lab",nt={button:"lsButton",liquid:"lsLiquid",glass:"lsGlass",colours:"lsColours"},Wt=["label","busyLabel","doneLabel","icon","percent"],jt="^#[0-9a-fA-F]{6}$",ot={icon:[["plane","Paper plane"],["arrow","Arrow"],["none","None"]]},pe={water:{page:"#ffffff",ink:"#111111",inkWet:"#111111",liquid:"#d6edf5",clarity:50,viscosity:8},blue:{page:"#ffffff",ink:"#111111",inkWet:"#ffffff",liquid:"#0a7cff",clarity:50,viscosity:14},dark:{page:"#000000",ink:"#ffffff",inkWet:"#ffffff",liquid:"#1a9ad6",clarity:78,viscosity:8},night:{page:"#000000",ink:"#ffffff",inkWet:"#ffffff",liquid:"#2b86ff",clarity:58,viscosity:14},lime:{page:"#0f0f0f",ink:"#ffffff",inkWet:"#0f0f0f",liquid:"#c7ff01",clarity:62,viscosity:18},honey:{page:"#ffffff",ink:"#111111",inkWet:"#ffffff",liquid:"#e88a00",clarity:40,viscosity:86,meniscus:25,bubbles:30,slosh:70}},_t=[["label","button","text","Send",24],["busyLabel","button","text","",24],["doneLabel","button","text","Sent",24],["icon","button","select","plane","icon"],["percent","button","boolean",!0],["width","button","range",200,[120,360,2]],["height","button","range",84,[40,120,2]],["grow","button","range",50,[0,100,1]],["pressLight","button","range",50,[0,100,1]],["autoplay","button","boolean",!0],["fill","button","range",2.6,[.6,8,.1]],["interval","button","range",7.5,[4,16,.1]],["liquid","liquid","color",pe.water.liquid],["level","liquid","range",0,[0,80,1]],["clarity","liquid","range",50,[0,100,1]],["viscosity","liquid","range",8,[0,100,1]],["meniscus","liquid","range",50,[0,100,1]],["bubbles","liquid","range",55,[0,100,1]],["slosh","liquid","range",60,[0,100,1]],["wordRefraction","liquid","range",50,[0,100,1]],["wordDeformation","liquid","range",0,[0,100,1]],["thickness","glass","range",25,[0,100,1]],["refraction","glass","range",75,[0,100,1]],["dispersion","glass","range",70,[0,100,1]],["reflectivity","glass","range",50,[0,100,1]],["shadow","glass","range",50,[0,100,1]],["page","colours","color",pe.water.page],["ink","colours","color",pe.water.ink],["inkWet","colours","color",pe.water.inkWet]],Re={},_e={},Se=[];for(let[e,t,a,n,s]of _t){let o=nt[t];if(_e[e]=n,a==="range"){let[c,r,f]=s;Re[e]={type:"number",minimum:c,maximum:r},Se.push({key:e,group:o,type:a,minimum:c,maximum:r,step:f})}else a==="select"?(Re[e]={type:"string",enum:ot[s].map(([c])=>c)},Se.push({key:e,group:o,type:a,options:ot[s].map(([c,r])=>({value:c,label:r}))})):a==="color"?(Re[e]={type:"string",pattern:jt},Se.push({key:e,group:o,type:a})):a==="text"?(Re[e]={type:"string",maxLength:s},Se.push({key:e,group:o,type:a,maxLength:s})):(Re[e]={type:"boolean"},Se.push({key:e,group:o,type:a}))}var Ut=Object.fromEntries(Object.entries(_e).filter(([e])=>!Wt.includes(e))),Ae=(e,t,a)=>({id:e,label:t,settings:{...Ut,...a}}),oe={id:tt,version:"0.1.1",publicSlug:tt,previewIds:["canvas"],settingsSchema:{type:"object",additionalProperties:!1,properties:Re},defaults:_e,presets:[Ae("water","Water",pe.water),Ae("blue","Blue",pe.blue),Ae("dark","Dark",pe.dark),Ae("night","Night",pe.night),Ae("lime","Lime",pe.lime),Ae("honey","Honey",pe.honey)],editorModel:{groups:Object.values(nt),controls:Se,formats:[{id:"html",label:"HTML"},{id:"json",label:"JSON"}]},assetSlots:[],capabilities:{animated:!0,playback:!0,seek:!0,videoPlayback:!1,formats:["html","json","png"],exportScales:[1,2,3]}};var zt='Arial, Helvetica, sans-serif',at={plane:e=>{e.moveTo(3.4,11.1),e.lineTo(20.6,3.4),e.lineTo(12.9,20.6),e.lineTo(10.9,13.1),e.closePath(),e.moveTo(10.9,13.1),e.lineTo(20.6,3.4)},arrow:e=>{e.moveTo(4.5,12),e.lineTo(19,12),e.moveTo(13,6),e.lineTo(19,12),e.lineTo(13,18)},check:e=>{e.moveTo(5,12.6),e.lineTo(9.9,17.4),e.lineTo(19.2,7.2)}};function Gt(e,t,a,n,s,o,c=0){e.font=`500 ${o}px ${zt}`,"letterSpacing"in e&&(e.letterSpacing=`${(-.012*o).toFixed(2)}px`);let r=t.trim(),f=r?e.measureText(r).width:0;if(a==="percent"){let w=`${c}%`,d=e.measureText("100%").width,x=r?o*.38:0,q=n-(f+x+d)/2,E=e.measureText("H").actualBoundingBoxAscent||o*.7;e.textBaseline="alphabetic",r&&(e.textAlign="left",e.fillText(r,q,s+E/2)),e.textAlign="right",e.fillText(w,q+f+x+d,s+E/2),e.textAlign="left";return}let u=a==="done",g=at[a],l=u?o*.98:o*1.05,i=r&&(g||u)?o*(u?.34:.42):0,p=f+i+(g||u?l:0),b=n-p/2,R=w=>{e.save(),e.translate(w,s-l/2),e.scale(l/24,l/24),u?(e.beginPath(),e.arc(12,12,12,0,Math.PI*2),e.fill(),e.globalCompositeOperation="destination-out",e.beginPath(),at.check(e),e.lineWidth=2.6,e.lineCap="round",e.lineJoin="round",e.translate(0,0),e.stroke()):(e.beginPath(),g(e),e.lineWidth=2.1,e.lineCap="round",e.lineJoin="round",e.stroke()),e.restore()};if(u&&(R(b),b+=l+i),r){let d=e.measureText("H").actualBoundingBoxAscent||o*.7;e.textBaseline="alphabetic",e.textAlign="left",e.fillText(r,b,s+d/2),b+=f+i}g&&!u&&R(b)}function rt(e,{width:t,height:a,ratio:n,sets:s,label:o}){let c=Math.ceil((t+16)*n),r=Math.ceil((a+16)*n);(e.width!==c||e.height!==r)&&(e.width=c,e.height=r);let f=e.getContext("2d");f.clearRect(0,0,c,r),f.fillStyle="#fff",f.strokeStyle="#fff";let u=Math.round(a*.26*n*10)/10,g=a*.22*n*(o.to===0?-1:1),l=o.t,i=1-(1-Math.min(1,l/.6))**3,p=1-(1-Math.max(0,(l-.25)/.75))**3,b=o.from===o.to||l>=1?[[o.to,1,0,0]]:[[o.from,1-i,-i*g,i],[o.to,p,(1-p)*g,1-p]],R="filter"in f;for(let[w,d,x,q]of b){if(d<=.001)continue;let[P,E,A]=s[w];f.globalAlpha=d,R&&(f.filter=q>.01?`blur(${(q*u*.22).toFixed(2)}px)`:"none"),Gt(f,P,E,c/2,r/2+x,u,A)}return R&&(f.filter="none"),f.globalAlpha=1,e}function it(e,{width:t,height:a,box:n,water:s,waterBox:o,colours:c,label:r}){let[f,u,g,l]=n,i=l/2;e.fillStyle=c.page,e.fillRect(0,0,t,a);let p=()=>{e.beginPath(),e.moveTo(f+i,u),e.lineTo(f+g-i,u),e.arc(f+g-i,u+i,i,-Math.PI/2,Math.PI/2),e.lineTo(f+i,u+l),e.arc(f+i,u+i,i,Math.PI/2,Math.PI*3/2),e.closePath()};e.save(),e.shadowColor="rgba(0,0,0,0.12)",e.shadowBlur=i*.6,e.shadowOffsetY=i*.12,p(),e.fillStyle=c.page,e.fill(),e.restore();let b=e.canvas.ownerDocument,R=b.createElement("canvas");R.width=s.width,R.height=s.height;let w=R.getContext("2d");w.putImageData(s,0,0),w.globalCompositeOperation="source-in",w.fillStyle=c.liquid,w.fillRect(0,0,R.width,R.height),e.save(),p(),e.clip(),e.imageSmoothingEnabled=!0,e.drawImage(R,...o),e.restore(),p(),e.strokeStyle="rgba(0,0,0,0.12)",e.lineWidth=1,e.stroke();let d=b.createElement("canvas");d.width=r.width,d.height=r.height;let x=d.getContext("2d");x.drawImage(r,0,0),x.globalCompositeOperation="source-in",x.fillStyle=c.ink,x.fillRect(0,0,d.width,d.height),e.drawImage(d,f+g/2-r.width/2,u+l/2-r.height/2)}var Nt=`#version 300 es
+in vec2 corner;
+void main() { gl_Position = vec4(corner, 0.0, 1.0); }
+`,Ht=`#version 300 es
+precision highp float;
+precision highp int;
+
+// Everything in pixels of this canvas, from the button's middle, y up.
+uniform vec2 uCenter;          // the middle on the canvas, from the bottom left
+uniform float uPx;             // pixels in a CSS pixel
+uniform float uA;              // half the straight length
+uniform float uR;              // the capsule's radius
+uniform float uRi;             // the hollow's
+uniform sampler2D uField;      // the water: how much (1 inside it), how much of it is white
+uniform vec4 uFieldBox;        // where that picture begins and how big it is
+uniform sampler2D uTop;        // the top of the water over each of its columns, and how it bends
+uniform float uLift;           // > 0 where the surface is drawn apart from the particles' (lifted, calmed)
+uniform float uSeen;           // how much of the water is seen (it fades when the send is done)
+uniform float uClose;          // how far the last air has closed (0 to 1): the top's rounding goes with it
+uniform float uBend;           // how far the water's edges shift what is behind them
+uniform float uFoam;           // how much white water, 1 as it starts
+uniform float uLine;           // how strong the surface's lines are, 1 as it starts
+uniform float uDispersion;     // how far apart red and blue are bent, as a part of the bend
+uniform float uTime;           // seconds: the swells the light comes in through drift with it
+uniform vec3 uTint;            // what the water lets through (linear)
+uniform vec3 uGlow;            // its own light, on a dark page (linear)
+uniform vec3 uPage;            // the page, linear
+uniform vec3 uPageOut;         // the page as drawn round the canvas
+uniform vec4 uRing;            // the glass's shadow on the page: how dark, how far down, how far in, how soft
+uniform vec4 uShade;           // and seen through it: how dark, how far down, how far in
+uniform vec4 uShadeShape;      // how it fades toward the middle (how far, how sharply), and toward the rim
+uniform vec3 uEdge;            // its grey outline: how dark along it, how much more at the ends, how wide
+uniform float uPageDark;       // 1 on a dark page: there the glass's greys are lights
+uniform vec4 uShadow;          // the wide shadow's darkness, the hairline's, its softness, how far down
+uniform float uShine;          // the outline and shades, 1 as measured
+uniform vec2 uLight;           // where the light comes from
+uniform float uRefraction;     // how far the bezel bends, 1 as designed
+uniform float uPress;          // a press (0 to 1)
+uniform float uGrow;           // how much bigger the glass is (1 at rest)
+uniform float uPressLight;     // how much a press lights the glass (0 at rest)
+uniform vec2 uPressAt;         // where it was pressed
+uniform sampler2D uLabel;      // the words: solid where they are
+uniform vec2 uLabelSize;       // that picture's size; its middle is the button's
+uniform vec3 uInk;             // the words on the glass
+uniform vec3 uInkWet;          // and where the water is behind them
+uniform float uWordRefract;    // how far the water bends the words, as a part of how far it bends the glass behind
+uniform float uWordDeform;     // how strong a lens the top of the water is over the words (0 to 1)
+out vec4 outColor;
+
+const float LIP[14] = float[14](0.263, 0.157, 0.055, -0.035, -0.090, -0.122, -0.133, -0.133, -0.122, -0.102, -0.071, -0.039, -0.008, 0.0);
+const float BEZEL = 0.424;
+const float SCALE = 0.484;
+
+float capsule(vec2 p, float r) { return length(vec2(max(abs(p.x) - uA, 0.0), p.y)) - r; }
+vec2 outward(vec2 p) {
+  vec2 q = vec2(p.x - clamp(p.x, -uA, uA), p.y);
+  return length(q) > 1e-4 ? normalize(q) : vec2(0.0, 1.0);
+}
+float lip(float x) {
+  float at = clamp(x, 0.0, 1.0) * 13.0;
+  int i = int(min(floor(at), 12.0));
+  return mix(LIP[i], LIP[i + 1], at - float(i));
+}
+vec3 decode(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
+vec3 encode(vec3 c) {
+  c = clamp(c, 0.0, 1.0);
+  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+
+// ---------------------------------------------------------------- the water
+
+vec2 fieldAt(vec2 q) { return texture(uField, (q - uFieldBox.xy) / uFieldBox.zw).rg; }
+vec2 topAt(float x);
+float drawnAt(float x);
+// How much water there is at a point, as drawn: the field, its thin cracks closed, and, full, the
+// drawn surface lifted to look as full as it should (keeping its waves).
+float brimAt(vec2 q);
+float underTop(vec2 q);
+float waterAt(vec2 q) {
+  vec4 f = texture(uField, (q - uFieldBox.xy) / uFieldBox.zw);
+  return max(max(f.r, underTop(q)), brimAt(q));
+}
+float brimAt(vec2 q) {
+  float drawn = drawnAt(q.x);
+  return uLift <= 0.0 || drawn < -1e3 ? 0.0 : smoothstep(-uPx, uPx, drawn - q.y);
+}
+// How thick the water is as a volume there (0 to 1: flat inside, rounding off at its edges; the
+// top's rounding goes as the last air closes, so full it is flat to the glass, with no jump).
+float thickAt(vec2 q) { float drawn = uLift > 0.0 ? drawnAt(q.x) : topAt(q.x).r; return max(smoothstep(0.3, 1.0, texture(uField, (q - uFieldBox.xy) / uFieldBox.zw).b), smoothstep(5.0 * uPx, 12.0 * uPx, drawn - q.y + 12.0 * uPx * uClose) * step(-1e3, drawn)); }
+vec2 topAt(float x) { return texture(uTop, vec2((x - uFieldBox.x) / uFieldBox.z, 0.5)).rg; }
+float drawnAt(float x) { return texture(uTop, vec2((x - uFieldBox.x) / uFieldBox.z, 0.5)).b; }
+// Air that the flow has dragged under the surface (a crack, the funnel of a swirl) is closed: under
+// the top of the water in its column, a few pixels down, it is all water. Only the top surface,
+// its waves and what splashes over it are drawn.
+float underTop(vec2 q) {
+  float top = topAt(q.x).r;
+  return top < -1e3 ? 0.0 : smoothstep(2.0 * uPx, 4.0 * uPx, top - q.y);
+}
+
+// Light from above, through the moving surface, is focused below where the surface bends up, and
+// is seen where it lands: on the floor of the glass, as soft bright patches that move with the
+// waves. A stronger lens (\`power\`) focuses nearer: red, green and blue each have their own, so
+// the patches' edges part into colours.
+float hollowFloor(float x) {
+  float over = max(abs(x) - uA, 0.0);
+  return -sqrt(max(uRi * uRi - over * over, 0.0));
+}
+// Rays (light shafts), after volumetric light scattering (GPU Gems 3, ch. 13: light summed along
+// the line toward the light, each sample weaker) and the underwater god rays that march a drifting
+// swell field along each ray: the light comes from a point high up and to the right, far above the
+// glass, so the shafts lean as / lines (16\xB0 to 33\xB0 off upright, about 25\xB0) and fan out slightly;
+// how much comes in through each point of the surface is set by the water's own waves (where it bends up it focuses light) and by slow swells drifting across it;
+// each shaft is that light where its line meets the surface, softer the deeper it goes (summed over
+// a spread that widens with depth), and fading with depth.
+float hash1(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+float noise1(float x) {
+  float i = floor(x);
+  float f = fract(x);
+  return mix(hash1(i), hash1(i + 1.0), f * f * (3.0 - 2.0 * f));
+}
+float entering(float x) {
+  vec2 t = topAt(x);
+  if (t.r < -1e3) return 0.0;
+  float swell = 0.55 * noise1(x / (0.42 * uRi) + 0.3 * uTime) + 0.45 * noise1(x / (0.19 * uRi) - 0.5 * uTime + 7.3);
+  float lens = clamp(-t.g * 0.8 * uRi, -1.0, 1.0);
+  return smoothstep(0.3, 0.95, swell + 0.3 * lens);
+}
+float rayAt(vec2 q, float spread) {
+  float y = topAt(q.x).r;
+  if (y < -1e3) return 0.0;
+  float depth = y - q.y;
+  if (depth < 1.5 * uPx) return 0.0;
+  vec2 light = vec2(uA + 5.0 * uRi, 14.0 * uRi);
+  vec2 toward = normalize(light - q);
+  float entry = q.x + toward.x * depth / max(toward.y, 0.25) * (1.0 + spread);
+  // (summed over a spread that widens with depth: each further sample a little weaker)
+  float width = 0.6 * uPx + 0.05 * depth;
+  float sum = 0.0;
+  float total = 0.0;
+  float weight = 1.0;
+  for (int i = -3; i <= 3; i++) {
+    sum += weight * entering(entry + float(i) * width);
+    total += weight;
+    weight *= i < 0 ? 1.25 : 0.8;
+  }
+  return (sum / total - 0.45) * exp(-depth / (0.9 * uRi)) * smoothstep(1.5 * uPx, 9.0 * uPx, depth);
+}
+float causticAt(vec2 q, float power) {
+  float floorY = hollowFloor(q.x);
+  float y = topAt(q.x).r;
+  if (y < -1e3) return 0.0;
+  vec2 t = topAt(q.x + 0.12 * (y - floorY));
+  float depth = t.r - floorY;
+  if (depth < 3.0 * uPx || t.r < -1e3) return 0.0;
+  float focus = 1.0 / max(0.3, 1.0 + depth * power * t.g) - 1.0;
+  return clamp(focus, -0.4, 1.5);
+}
+
+// ---------------------------------------------------------------- the page round it
+
+float shadowAt(vec2 p) {
+  float wide = 1.0 - smoothstep(-uShadow.z, uShadow.z, capsule(p + vec2(0.0, uShadow.w), uR));
+  float hair = (1.0 - smoothstep(0.0, 1.4 * uPx, capsule(p + vec2(0.0, 0.5 * uPx), uR))) * smoothstep(-0.5 * uPx, 0.5 * uPx, capsule(p, uR));
+  return clamp(uShadow.x * wide + uShadow.y * hair, 0.0, 1.0);
+}
+// The glass's shadow a little below it: how much darker the page is at a point round it.
+float ringAt(vec2 p) {
+  float from = capsule(p + vec2(0.0, uRing.y), uR) + uRing.z;
+  if (from <= 0.0) return uRing.x;
+  if (from > 3.0 * uRing.w) return 0.0;
+  return uRing.x * exp(-from * from / (uRing.w * uRing.w));
+}
+// And seen through it: a ring of grey, a little below its rim, so a soft band inside the top, close
+// to the rim at the ends and hardly any at the bottom; it fades slowly toward the middle and quickly
+// toward the rim.
+float shadeAt(vec2 p) {
+  float from = capsule(p + vec2(0.0, uShade.y), uR) + uShade.z;
+  vec2 shape = from < 0.0 ? uShadeShape.xy : uShadeShape.zw;
+  return uShade.x * exp(-pow(abs(from) / shape.x, shape.y));
+}
+// A grey on the page or the glass: darker on a light page, lighter on a dark one.
+vec3 greyed(vec3 c, float k) { return mix(c * (1.0 - k), c + (1.0 - c) * 0.7 * k, uPageDark); }
+
+// ---------------------------------------------------------------- inside the glass
+
+// The glass at a point (as white as the page), with the words.
+// Through the water (\`wet\`) the glass is the water's colour, and the words are whichever ink stands
+// out more against it.
+vec3 glassAt2(vec2 q, vec2 qi, float wet);
+vec3 glassAt(vec2 q, float wet) { return glassAt2(q, q, wet); }
+// How much a press lights the glass at a point (linear light added toward white): a little all over,
+// a soft bloom round where it is pressed.
+float pressLightAt(vec2 q) {
+  vec2 from = (q - uPressAt) / (1.2 * uR);
+  return uPressLight * (0.04 + 0.12 * exp(-dot(from, from)));
+}
+// (the glass at q, the words as at qi)
+vec3 backAt(vec2 q, float wet) {
+  // A liquid is lit from above: the light that comes in through its surface is taken up as it goes
+  // down, so it is pale and clear just under the surface and its colour deepens toward the bottom
+  // (Beer-Lambert, by depth), and a coloured liquid on a dark page glows brightest near the top.
+  float top = topAt(q.x).r;
+  float depth = top < -1e3 ? 1.0 : clamp((top - q.y) / (1.8 * uRi), 0.0, 1.0);
+  vec3 tint = pow(max(uTint, vec3(0.002)), vec3(0.45 + 1.15 * depth));
+  // (the glass: as white as the page)
+  vec3 colour = uPage * mix(vec3(1.0), tint, wet);
+  colour += uGlow * wet * (1.3 - 0.85 * depth);
+  // (pressed, it lights up, brightest where it is pressed, as Liquid Glass does; the words, laid on
+  // over it, keep their ink)
+  if (uPressLight > 0.0) colour += (1.0 - colour) * pressLightAt(q);
+  return colour;
+}
+float labelAt(vec2 q) { return texture(uLabel, q / uLabelSize + 0.5).a; }
+// The words' ink over what is behind them: the ink on the glass, or, where the liquid is, whichever
+// of the two stands out more against it.
+vec3 inkOver(vec3 behind, float wet) {
+  vec3 weights = vec3(0.2126, 0.7152, 0.0722);
+  float lum = dot(behind, weights);
+  float paleWins = step(abs(dot(decode(uInk), weights) - lum), abs(dot(decode(uInkWet), weights) - lum));
+  return decode(mix(uInk, uInkWet, wet * paleWins));
+}
+vec3 glassAt2(vec2 q, vec2 qi, float wet) {
+  vec3 colour = backAt(q, wet);
+  return mix(colour, inkOver(colour, wet), labelAt(qi));
+}
+
+// What is seen at a point inside the glass, before the glass's own light: the glass, the
+// words in it, the water. \`wet\`: how much water is there.
+float rimAt(float amount) { return exp(-pow((amount - 0.56) / 0.07, 2.0)); }
+
+vec3 inside(vec2 q, out float wet) {
+  wet = 0.0;
+  vec3 dry = glassAt(q, 0.0);
+  if (uSeen <= 0.0) return dry;
+  vec4 f4 = texture(uField, (q - uFieldBox.xy) / uFieldBox.zw);
+  vec2 f = f4.rg;
+  // (a thin crack of air with water all round it, where the flow tore, is closed: only real
+  // bubbles stay; and full, the last air at the top closes)
+  float amount = max(max(f.r, underTop(q)), brimAt(q));
+  // (a fixed edge width: derivatives would be undefined here, as this runs in branches only some
+  // pixels take)
+  float soft = 0.07;
+  float hollow = smoothstep(0.5 * uPx, -1.5 * uPx, capsule(q, uRi + uPx));
+  float water = smoothstep(0.5 - soft, 0.5 + soft, amount) * hollow;
+  if (water <= 0.0) return dry;
+  // which way is out of the water, from how the field changes
+  float e = 1.25 * uPx;
+  vec2 grad = vec2(waterAt(q + vec2(e, 0.0)) - waterAt(q - vec2(e, 0.0)), waterAt(q + vec2(0.0, e)) - waterAt(q - vec2(0.0, e))) / (2.0 * e);
+  float steep = length(grad);
+  vec2 out2 = steep > 1e-5 ? -grad / steep : vec2(0.0, 1.0);
+  // (only at the water's own surfaces, the top and round every bubble and splash, where the field
+  // falls steeply to nothing)
+  // (and not where the water meets the glass: that is no surface of its own)
+  float edge = (1.0 - smoothstep(0.5, 0.85, amount)) * smoothstep(0.02, 0.08, steep * uR / uPx * 0.1) * smoothstep(1.0 * uPx, 3.5 * uPx, -capsule(q, uRi));
+  float band = smoothstep(0.0, 0.5, edge);
+  // The water as a volume (screen-space fluid rendering, in a side view): how thick it is, flat
+  // inside and rounding off at every edge, and from how that changes, its surface's normal in 3D.
+  float e3 = 1.6 * uPx;
+  float thick = thickAt(q);
+  vec2 slope = vec2(thickAt(q + vec2(e3, 0.0)) - thickAt(q - vec2(e3, 0.0)), thickAt(q + vec2(0.0, e3)) - thickAt(q - vec2(0.0, e3))) / (2.0 * e3);
+  vec3 n3 = normalize(vec3(-slope * 0.42 * uR, 1.0));
+  // Through that surface the water is a lens and a prism: what is behind is seen drawn in where it
+  // curves, red a little less and blue a little more, so the colours part along every edge.
+  // (how far is capped, so the words bend and waver but stay words; and the colours part by a
+  // pixel or two, a rainbow along each edge, never so far apart that they come loose)
+  vec2 shift = n3.xy * 1.45 * uBend + out2 * edge * uBend;
+  shift *= min(1.0, uBend / max(length(shift), 1e-4));
+  vec2 apart = shift * uDispersion;
+  apart *= min(1.0, 1.6 * uPx / max(length(apart), 1e-4));
+  vec3 body =vec3(backAt(q - shift + apart, 1.0).r, backAt(q - shift, 1.0).g, backAt(q - shift - apart, 1.0).b);
+  // (the words, nearer than the glass behind them, bend as Refraction on the words says: half as far
+  // as it, as they start, shifted where the water curves and their edges parted into colours, a
+  // step in a thin band under its surface. Further than that only sideways, the way a straw is seen
+  // broken at the water's line, and their colours part further: shifted further up, the step would
+  // show the tops of the words below it twice, as blots over them. And the top of the water is a
+  // lens over them as it passes, as far as Deformation of the words says (none, as they start):
+  // just under it they are seen lifted toward it and drawn out, less and less further down,
+  // following its waves; drawn out at most 1.7 times as tall, so it never folds them over to show
+  // twice. As it lifts them it takes the place of the step's lift (else the step would show twice
+  // what it brings up), and where it draws them out the step and its colours are made as much
+  // smaller, so on the screen they are as they are without it. They are laid on last, in their
+  // own ink, each colour where it is bent to, so only their edges part into colours)
+  float apartCap = max(1.0, 2.0 * uWordRefract);
+  vec2 wordShift = vec2(uWordRefract * shift.x, min(uWordRefract, 0.5) * shift.y * (1.0 - clamp(2.0 * uWordDeform, 0.0, 1.0)));
+  vec2 wordApart = uWordRefract * apartCap * apart;
+  if (uWordDeform > 0.0) {
+    float top = uLift > 0.0 ? drawnAt(q.x) : topAt(q.x).r;
+    if (top > -1e3 && q.y < top) {
+      float lift = 1.6 * uBend * sqrt(uWordDeform);
+      float reach = max(2.5 * lift, 4.0 * uPx);
+      float e5 = 2.0 * uPx;
+      float left = uLift > 0.0 ? drawnAt(q.x - e5) : topAt(q.x - e5).r;
+      float right = uLift > 0.0 ? drawnAt(q.x + e5) : topAt(q.x + e5).r;
+      float tilt = left > -1e3 && right > -1e3 ? clamp((right - left) / (2.0 * e5), -1.0, 1.0) : 0.0;
+      float near = exp(-(top - q.y) / reach);
+      float squeeze = 1.0 - lift / reach * near;
+      vec2 lens = lift * near * normalize(vec2(-tilt, 1.0));
+      wordShift = wordShift * squeeze + lens;
+      wordApart = wordApart * squeeze + lens * 0.08 * uDispersion;
+    }
+  }
+  wordApart *= min(1.0, apartCap * 1.6 * uPx / max(length(wordApart), 1e-4));
+  vec3 words = vec3(labelAt(q - wordShift + wordApart), labelAt(q - wordShift), labelAt(q - wordShift - wordApart));
+  // (parted further, three colours would be three hard copies, cyan, yellow and magenta: the light
+  // is a spectrum, so they are seen through seven steps of it, a soft rainbow)
+  if (uWordRefract > 0.5) {
+    vec3 spectrum = vec3(0.0);
+    vec3 weight = vec3(0.0);
+    for (int i = -3; i <= 3; i++) {
+      float t = float(i) / 3.0;
+      vec3 w = max(vec3(1.0 - abs(t + 1.0), 1.0 - abs(t), 1.0 - abs(t - 1.0)) * 1.5 - 0.25, 0.0);
+      spectrum += w * labelAt(q - wordShift - t * wordApart);
+      weight += w;
+    }
+    words = mix(words, spectrum / weight, smoothstep(0.5, 0.6, uWordRefract));
+  }
+  // thinner at its rounded edges, so paler there (Beer-Lambert: the tint by how much water the
+  // light goes through)
+  body *= pow(max(uTint, vec3(0.002)), vec3(0.6 * thick - 0.4));
+  // the particles' bunching shimmering in it
+  body *= 1.0 + 0.09 * clamp(amount - 1.0, -0.5, 0.5);
+  // caustics, where the light lands on the floor of the glass, their colours parted
+  // (they are only seen where the water is more than half there: elsewhere they are not worked out)
+  float lit = smoothstep(0.55, 0.9, amount);
+  float power = 0.3;
+  vec3 caustic = lit > 0.0 ? vec3(causticAt(q, power * (1.0 - 0.6 * uDispersion)), causticAt(q, power), causticAt(q, power * (1.0 + 0.6 * uDispersion))) : vec3(0.0);
+  float onFloor = exp(-max(q.y - hollowFloor(q.x), 0.0) / (0.16 * uRi)) * smoothstep(0.55, 0.9, amount);
+  // (light landing on what is behind: brighter where that is light, nothing on black)
+  body *= 1.0 + 0.3 * max(caustic, vec3(-0.3)) * onFloor;
+  // and the rays on their way down, their colours parted at their edges
+  vec3 rays = lit > 0.0 ? vec3(rayAt(q, -0.04 * uDispersion), rayAt(q, 0.0), rayAt(q, 0.04 * uDispersion)) : vec3(0.0);
+  rays *= smoothstep(0.55, 0.9, amount);
+  body *= 1.0 + 0.3 * max(rays, vec3(-0.35));
+  // (on a dark page clear water would vanish: there it holds a little light of its own, deeper in
+  // the thick of it, and the light on the floor shows on its own)
+  float darkness = 1.0 - smoothstep(0.0, 0.25, dot(uPage, vec3(0.2126, 0.7152, 0.0722)));
+  body += darkness * (0.03 * thick * smoothstep(0.55, 0.9, amount) + 0.1 * max(caustic, vec3(0.0)) * onFloor + 0.05 * max(rays, vec3(0.0)));
+  // Seen from just below, past the critical angle, the surface is a mirror: what is above it (the
+  // glass, the words) shows upside down just under the line of the water, fading with depth, its
+  // colours a little apart.
+  // (the surface found straight up, to a fraction of a pixel: the step where the field drops below
+  // half, then between the two samples)
+  float above = 0.0;
+  float before = amount;
+  for (int i = 1; i <= 8; i++) {
+    float k = float(i) * 0.8 * uPx;
+    float now = waterAt(q + vec2(0.0, k));
+    if (now < 0.5) {
+      above = k - 0.8 * uPx * (0.5 - now) / max(before - now, 1e-3);
+      break;
+    }
+    before = now;
+  }
+  if (above > 0.0) {
+    vec2 m = q + vec2(0.0, 2.0 * above);
+    float apart = 1.2 * uDispersion * uPx;
+    vec3 mirrored = vec3(glassAt(m - vec2(0.0, apart), 0.0).r, glassAt(m, 0.0).g, glassAt(m + vec2(0.0, apart), 0.0).b) * uTint;
+    // (and less as the air over it thins to nothing, under the glass's top)
+    float room = -hollowFloor(q.x) - (q.y + above);
+    body = mix(body, mirrored, 0.5 * uLine * (1.0 - smoothstep(1.0 * uPx, 5.5 * uPx, above)) * smoothstep(0.0, 3.0 * uPx, room));
+  }
+  // white water where it moves fast
+  body = mix(body, max(body, vec3(0.93)), 0.8 * clamp(f.g * 1.4 * uFoam, 0.0, 1.0) * smoothstep(0.5, 0.75, amount));
+  // Light on its surfaces: a key light up and to the left, a softer one up and to the right, and
+  // the sky above mirrored where they face up.
+  vec2 keyDir = normalize(uLight + vec2(0.0, 0.5));
+  float key = max(dot(out2, keyDir), 0.0);
+  float fill = max(dot(out2, normalize(vec2(0.85, 0.55))), 0.0);
+  float sky = max(out2.y, 0.0);
+  float light = 0.25 + 0.75 * pow(key, 1.5) + 0.45 * pow(fill, 3.0) + 0.25 * sky;
+  // the darker line just inside the bright one
+  float under = exp(-pow((amount - 0.7) / 0.08, 2.0)) * band;
+  body = mix(body, body * 0.5, clamp(0.5 * uLine * under * (0.35 + 0.65 * (1.0 - pow(key, 1.5))) * step(0.0, out2.y + 0.2), 0.0, 1.0));
+  // the sky's reflection on the faces turned up: a soft sheen over the surface
+  body = mix(body, vec3(1.0), 0.22 * sky * sky * (1.0 - smoothstep(0.5, 0.95, amount)) * band);
+  // Reflection off its rounded surface (Fresnel: strong where it turns away from the eye): the room
+  // in front, light above and darker below, dimmer on a dark page.
+  float fresnel = 0.02 + 0.98 * pow(1.0 - n3.z, 5.0);
+  vec3 r3 = reflect(vec3(0.0, 0.0, -1.0), n3);
+  float pageLum = dot(uPage, vec3(0.2126, 0.7152, 0.0722));
+  // (on a dark page the room is dark too, but lit from the sides, as water is shot on black: its
+  // edges catch it)
+  vec3 room = mix(vec3(0.55), vec3(1.0), smoothstep(-0.4, 0.7, r3.y)) * (0.62 + 0.38 * pageLum);
+  body = mix(body, room, clamp(1.3 * fresnel, 0.0, 0.65));
+  // Highlights where the rounded surface turns the key light toward the eye, the normal parted for
+  // red and blue so each highlight has a coloured edge.
+  vec3 toLight = normalize(vec3(uLight * 0.75, 0.62));
+  vec3 halfway = normalize(toLight + vec3(0.0, 0.0, 1.0));
+  vec3 nR = normalize(vec3(n3.xy * (1.0 - 1.2 * uDispersion), n3.z));
+  vec3 nB = normalize(vec3(n3.xy * (1.0 + 1.2 * uDispersion), n3.z));
+  vec3 shine = vec3(pow(max(dot(nR, halfway), 0.0), 90.0), pow(max(dot(n3, halfway), 0.0), 90.0), pow(max(dot(nB, halfway), 0.0), 90.0));
+  // (the broad part only where the surface turns, not over the flat water: on a dark page it would
+  // grey the whole of it)
+  body += uLine * (1.1 * shine + 0.1 * max(pow(max(dot(n3, halfway), 0.0), 12.0) - pow(halfway.z, 12.0), 0.0));
+  // the bright line along the surface, split into its colours as a prism splits light: red
+  // outermost, violet innermost
+  float split = 0.22 * uDispersion;
+  vec3 rim = vec3(rimAt(amount + split), rimAt(amount), rimAt(amount - split)) * band;
+  body = mix(body, vec3(1.0), clamp(0.55 * uLine * rim * light, 0.0, 1.0));
+  // glints: where the surface turns straight to a light, a spark, its colours parted too
+  float turn = 0.3 * uDispersion;
+  vec2 keyR = vec2(keyDir.x * cos(turn) - keyDir.y * sin(turn), keyDir.x * sin(turn) + keyDir.y * cos(turn));
+  vec2 keyB = vec2(keyDir.x * cos(-turn) - keyDir.y * sin(-turn), keyDir.x * sin(-turn) + keyDir.y * cos(-turn));
+  vec3 spark = vec3(pow(max(dot(out2, keyR), 0.0), 70.0), pow(key, 70.0), pow(max(dot(out2, keyB), 0.0), 70.0));
+  body += 0.9 * uLine * spark * exp(-pow((amount - 0.6) / 0.14, 2.0)) * band;
+  // Under the surface, the light that came in through it, bent by its waves and the meniscus and
+  // split by them: a thin rainbow just below the top, red nearest it and violet deepest, brightest
+  // where the surface leans toward the light, moving with every wave.
+  if (uDispersion > 0.001) {
+    float depth = 1.8 * uPx;
+    float gap = (0.8 + 2.2 * uDispersion) * uPx;
+    vec3 below = vec3(
+      waterAt(q + vec2(0.0, depth)),
+      waterAt(q + vec2(0.0, depth + gap)),
+      waterAt(q + vec2(0.0, depth + 2.0 * gap)));
+    vec3 prism = exp(-pow((below - 0.5) / 0.13, vec3(2.0))) * smoothstep(0.85, 1.0, amount);
+    float lean = 0.35 + 0.65 * pow(max(dot(normalize(vec2(-grad.x, 1.0)), keyDir), 0.0), 2.0);
+    body += 0.9 * uDispersion * lean * prism * vec3(1.0, 0.85, 1.2);
+  }
+  body = mix(body, inkOver(body, 1.0), words);
+  wet = water * uSeen;
+  return mix(dry, body, wet);
+}
+
+void main() {
+  // (pressed, the whole of it grows a little round its middle, as Liquid Glass does; let go, it
+  // springs back)
+  vec2 p = (gl_FragCoord.xy - uCenter) / uGrow;
+  // (how lit by a press it is here, 0 to 1: its greys lift and its rim shines)
+  // (the greys lift by half all over, wholly round the press)
+  float lit = uPressLight > 0.0 ? min(1.0, pressLightAt(p) / 0.09) : 0.0;
+  float d = capsule(p, uR);
+  float shade = shadowAt(p) + ringAt(p);
+  if (d > 0.5 * uPx && shade <= 0.0) {
+    outColor = vec4(uPageOut, 1.0);
+    return;
+  }
+  vec3 page = uPage * (1.0 - shade);
+  // The glass's outline: a thin grey line on its edge, darker at the round ends.
+  vec2 out2 = outward(p);
+  float edge = uShine * (uEdge.x + uEdge.y * out2.x * out2.x) * exp(-pow(d / uEdge.z, 2.0));
+  float cover = clamp(0.5 - d / uPx, 0.0, 1.0);
+  if (cover <= 0.0) {
+    outColor = vec4(encode(greyed(page, edge * (1.0 - 0.5 * lit))), 1.0);
+    return;
+  }
+  // The lens: its bezel bends what is inside (Dimension Toggle's lip).
+  vec2 bend = -out2 * lip(-d / (BEZEL * uR)) * SCALE * uR * uRefraction;
+  float wet;
+  vec3 colour = inside(p + bend, wet);
+  // (and the bezel is a prism too: red bent a little less, blue a little more)
+  if (uDispersion > 0.001 && length(bend) > 0.05 * uPx) {
+    float spare;
+    float split = 0.5 * uDispersion;
+    // (less where the last air closes under the glass's top: a band thinner than the split would
+    // come apart there into a hard green or purple line along the whole top)
+    vec2 at = p + bend;
+    if (uLift > 0.0) {
+      float ceiling = -hollowFloor(at.x);
+      float closing = 1.0 - smoothstep(2.0 * uPx, 12.0 * uPx, ceiling - drawnAt(at.x));
+      split *= 1.0 - 0.85 * closing * (1.0 - smoothstep(4.0 * uPx, 18.0 * uPx, ceiling - at.y));
+    }
+    colour.r = inside(p + bend * (1.0 - split), spare).r;
+    colour.b = inside(p + bend * (1.0 + split), spare).b;
+  }
+  // The glass: its shadow seen through it.
+  colour = greyed(colour, shadeAt(p) * (1.0 - 0.6 * lit));
+  vec3 shown = encode(colour);
+  // The outline: a bright line along the rim, strongest where it faces the light and straight
+  // across from it.
+  float along = abs(dot(out2, uLight));
+  float line = smoothstep(1.6 * uPx, 0.0, abs(d + 0.8 * uPx));
+  float glow = exp(min(d, 0.0) / (0.06 * uR));
+  float rimLight = 0.45 * line * (0.08 + 0.92 * pow(along, 1.2));
+  // (pressed, the rim shines all round, brightest near the press)
+  rimLight += lit * (0.5 * line + 0.12 * glow);
+  shown = mix(shown, vec3(1.0), clamp(uShine * rimLight, 0.0, 1.0));
+  outColor = vec4(greyed(mix(encode(page), shown, cover), edge * (1.0 - 0.5 * lit)), 1.0);
+}
+`;function st(e,t,a){let n=e.createShader(t);if(e.shaderSource(n,a),e.compileShader(n),!e.getShaderParameter(n,e.COMPILE_STATUS)){let s=e.getShaderInfoLog(n);throw e.deleteShader(n),new Error(`The liquid did not compile: ${s}`)}return n}var $t=["uCenter","uPx","uA","uR","uRi","uField","uFieldBox","uTop","uLift","uSeen","uClose","uBend","uFoam","uLine","uDispersion","uTime","uTint","uGlow","uPage","uPageOut","uRing","uShade","uShadeShape","uEdge","uPageDark","uShadow","uShine","uLight","uRefraction","uPress","uGrow","uPressLight","uPressAt","uLabel","uLabelSize","uInk","uInkWet","uWordRefract","uWordDeform"];function lt(e){let t=e.getContext("webgl2",{alpha:!1,antialias:!1,depth:!1,stencil:!1,preserveDrawingBuffer:!0});if(!t)throw new Error("WebGL2 is not available");let a=t.createProgram(),n=st(t,t.VERTEX_SHADER,Nt),s=st(t,t.FRAGMENT_SHADER,Ht);if(t.attachShader(a,n),t.attachShader(a,s),t.bindAttribLocation(a,0,"corner"),t.linkProgram(a),t.deleteShader(n),t.deleteShader(s),!t.getProgramParameter(a,t.LINK_STATUS))throw new Error(`The liquid did not link: ${t.getProgramInfoLog(a)}`);t.useProgram(a);let o=Object.fromEntries($t.map(i=>[i,t.getUniformLocation(a,i)])),c=t.createVertexArray();t.bindVertexArray(c);let r=t.createBuffer();t.bindBuffer(t.ARRAY_BUFFER,r),t.bufferData(t.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),t.STATIC_DRAW),t.enableVertexAttribArray(0),t.vertexAttribPointer(0,2,t.FLOAT,!1,0,0);let f=i=>{let p=t.createTexture();return t.activeTexture(t.TEXTURE0+i),t.bindTexture(t.TEXTURE_2D,p),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_S,t.CLAMP_TO_EDGE),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_T,t.CLAMP_TO_EDGE),p},u=[0,1,2].map(f),g=[0,0,0];t.uniform1i(o.uField,0),t.uniform1i(o.uLabel,1),t.uniform1i(o.uTop,2),t.disable(t.BLEND),t.disable(t.DEPTH_TEST);let l=null;return{gl:t,draw(i){let{width:p,height:b}=i;(e.width!==p||e.height!==b)&&(e.width=p,e.height=b),t.viewport(0,0,p,b),t.pixelStorei(t.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!1),t.pixelStorei(t.UNPACK_FLIP_Y_WEBGL,!1);let[R,w]=i.fieldSize,d=i.top.length/4;if(R!==g[0]||w!==g[1]||d!==g[2]){for(let x of[0,2])t.deleteTexture(u[x]),u[x]=f(x),t.texStorage2D(t.TEXTURE_2D,1,t.RGBA16F,x===0?R:d,x===0?w:1);g=[R,w,d]}t.activeTexture(t.TEXTURE0),t.texSubImage2D(t.TEXTURE_2D,0,0,0,R,w,t.RGBA,t.FLOAT,i.field),t.activeTexture(t.TEXTURE2),t.texSubImage2D(t.TEXTURE_2D,0,0,0,d,1,t.RGBA,t.FLOAT,i.top),(i.labelFresh||l!==i.label)&&(t.activeTexture(t.TEXTURE1),t.pixelStorei(t.UNPACK_FLIP_Y_WEBGL,!0),t.texImage2D(t.TEXTURE_2D,0,t.RGBA,t.RGBA,t.UNSIGNED_BYTE,i.label),l=i.label),t.uniform2f(o.uCenter,i.center[0],i.center[1]),t.uniform1f(o.uPx,i.ratio),t.uniform1f(o.uA,i.a),t.uniform1f(o.uR,i.R),t.uniform1f(o.uRi,i.Ri),t.uniform4f(o.uFieldBox,...i.fieldBox),t.uniform1f(o.uLift,i.lift),t.uniform1f(o.uSeen,i.seen),t.uniform1f(o.uClose,i.close),t.uniform1f(o.uBend,i.bend),t.uniform1f(o.uFoam,i.foam),t.uniform1f(o.uLine,i.line),t.uniform1f(o.uDispersion,i.dispersion),t.uniform1f(o.uTime,i.time),t.uniform3f(o.uTint,...i.tint),t.uniform3f(o.uGlow,...i.glow),t.uniform3f(o.uPage,...i.page),t.uniform3f(o.uPageOut,...i.pageOut),t.uniform4f(o.uRing,...i.ring),t.uniform4f(o.uShade,...i.shade),t.uniform4f(o.uShadeShape,...i.shadeShape),t.uniform3f(o.uEdge,...i.edge),t.uniform1f(o.uPageDark,i.pageDark),t.uniform4f(o.uShadow,...i.shadow),t.uniform1f(o.uShine,i.shine),t.uniform2f(o.uLight,Math.cos(i.light),Math.sin(i.light)),t.uniform1f(o.uRefraction,i.refraction),t.uniform1f(o.uPress,i.press),t.uniform1f(o.uGrow,i.grow||1),t.uniform1f(o.uPressLight,i.pressLight||0),t.uniform2f(o.uPressAt,...i.pressedAt||[0,0]),t.uniform2f(o.uLabelSize,i.label.width,i.label.height),t.uniform3f(o.uInk,...i.ink),t.uniform3f(o.uInkWet,...i.inkWet),t.uniform1f(o.uWordRefract,i.wordRefract??.5),t.uniform1f(o.uWordDeform,i.wordDeform||0),t.drawArrays(t.TRIANGLES,0,3)},dispose(){for(let i of u)t.deleteTexture(i);t.deleteBuffer(r),t.deleteVertexArray(c),t.deleteProgram(a)}}}var Y=(e,t=0,a=1)=>Math.min(a,Math.max(t,e)),ct=(e,t,a)=>{let n=Y((a-e)/(t-e));return n*n*(3-2*n)},J=.008333333333333333,Xt=.38,pt=1.1,Vt=.35,wt=1,ht=.99,ut=.7,Yt=.45,Kt=.07,Jt=9.81,Qt=26,Zt=.3,eo=30,to=2,oo=1.9,ze=.985,no=2.5;function mt(e){let t=e.height/2,a=t*(.025+.1*(e.thickness/100)),n=t-a,s=Math.max(0,e.width/2-t),o=2*n/Qt,c=Zt*o,r=-(s+n)-1.5*o,f=-n-1.5*o,u=Math.ceil((2*(s+n)+3*o)/o),g=Math.ceil((2*n+3*o)/o),l=u*g,i=new Float32Array(l),p=(M,S,C)=>Math.hypot(M-Y(M,-s,s),S)<=n+C;for(let M=0;M<u;M++)for(let S=0;S<g;S++)i[M*g+S]=M>0&&S>0&&M<u-1&&S<g-1&&p(r+(M+.5)*o,f+(S+.5)*o,.3*o)?1:0;let b=4*s*n+Math.PI*n*n,R=Math.floor(b/(2*Math.sqrt(3)*c*c)*ze),w=R+64,d=1/(2.2*c),x=Math.floor(u*o*d)+1,q=Math.floor(g*o*d)+1,P=o/no,E=Math.ceil(2*(s+t)/P)+2,A=Math.ceil(2*t/P)+2,I={R:t,Ri:n,a:s,wall:a,h:o,r:c,x0:r,y0:f,nx:u,ny:g,open:i,area:b,capacity:R,max:w,gravity:Jt*e.height/Kt,u:new Float32Array(l),v:new Float32Array(l),du:new Float32Array(l),dv:new Float32Array(l),prevU:new Float32Array(l),prevV:new Float32Array(l),density:new Float32Array(l),type:new Int8Array(l),hash:d,hx:x,hy:q,count:new Int32Array(x*q),first:new Int32Array(x*q+1),ids:new Int32Array(w),cellIds:new Int32Array(w),wet:new Int32Array(l),wetOpen:new Float64Array(l*6),wetPush:new Float64Array(l),rest:0,field:{texel:P,w:E,h:A,x0:-(s+t)-P,y0:-t-P,data:new Float32Array(E*A*2),tmp:new Float32Array(E*A*2),thick:new Float32Array(E*A),spare:new Float32Array(E*A),full:1,across:new Float64Array(Math.ceil(2*3.4*c/P)+4),down:new Float64Array(Math.ceil(2*3.4*c/P)+4),sums:new Float64Array(E),out:new Float32Array(E*A*4),top:new Float32Array(E*4),raw:new Float32Array(E),broad:new Float32Array(E),columns:new Float64Array(E*4),shape:new Float64Array(E),white:!1}},T={n:0,pos:new Float32Array(2*w),vel:new Float32Array(2*w)};Ge(T,I,n),xt(I,T.pos,T.n);let O=0,h=0;for(let M=2;M<u-2;M++)for(let S=2;S<g-2;S++){let C=M*g+S;i[C]&&i[C-g]&&i[C+g]&&i[C-1]&&i[C+1]&&I.density[C]>0&&(O+=I.density[C],h++)}I.rest=h?O/h:1,kt(I,T.pos,T.vel,T.n,null,0);let k=I.field,y=0,v=0;for(let M=Math.floor(k.h*.35);M<k.h*.65;M++)for(let S=Math.floor(k.w*.3);S<k.w*.7;S++)y+=k.data[2*(M*k.w+S)],v++;return k.full=v?y/v:1,I}function Ge(e,t,a){let n=2*t.r,s=Math.sqrt(3)*t.r;e.n=0;for(let o=-t.Ri+t.r;o<=Math.min(a,t.Ri-t.r);o+=s){let c=Math.round((o+t.Ri)/s);for(let r=-(t.a+t.Ri)+t.r+(c%2?t.r:0);r<=t.a+t.Ri-t.r;r+=n){if(e.n>=t.max)return;Math.hypot(r-Y(r,-t.a,t.a),o)>t.Ri-t.r||(e.pos[2*e.n]=r,e.pos[2*e.n+1]=o,e.vel[2*e.n]=0,e.vel[2*e.n+1]=0,e.aff&&e.aff.fill(0,4*e.n,4*e.n+4),e.n++)}}}function ge(e,t){let a={phase:"idle",time:0,progress:0,manual:!1,n:0,pos:new Float32Array(2*t.max),last:new Float32Array(2*t.max),vel:new Float32Array(2*t.max),aff:new Float32Array(4*t.max),seen:1,brim:0,seed:795572785,press:0,pressSpeed:0,grow:0,growSpeed:0,pressedAt:.5,label:{from:0,to:0,t:1}};return e.level>0&&Ge(a,t,gt(t,Math.min(e.level/100,1)*ze)),a.last.set(a.pos),a}function gt(e,t){let a=o=>{let c=Y(o/e.Ri,-1,1);return 2*e.a*2*e.Ri*((c+1)/2)+e.Ri*e.Ri*(Math.acos(-c)+c*Math.sqrt(1-c*c))},n=-e.Ri,s=e.Ri;for(let o=0;o<40;o++){let c=(n+s)/2;a(c)<t*e.area?n=c:s=c}return(n+s)/2}var Te=e=>({...e,pos:e.pos.slice(),last:e.last.slice(),vel:e.vel.slice(),aff:e.aff.slice(),label:{...e.label}});function Pe(e){let t=e.seed=e.seed+1831565813|0;return t=Math.imul(t^t>>>15,t|1),t^=t+Math.imul(t^t>>>7,t|61),((t^t>>>14)>>>0)/4294967296}function Le(e,t,a){if(e.phase==="filling")return!1;if(e.phase==="sent"||e.phase==="full"){let n=ge(t,a);Object.assign(e,{n:n.n,pos:n.pos,last:n.last,vel:n.vel,aff:n.aff,seen:1,brim:0})}return Object.assign(e,{phase:"filling",time:0,progress:0,manual:!1,start:e.n,closeFrom:null,brim:0}),!0}function bt(e,t){e.phase==="filling"&&(e.manual=!0,e.progress=Y(t))}function yt(e){e.phase==="filling"&&(e.manual=!1,e.progress=1)}function Fe(e,t,a,n){if(e.pressedAt=a,!n||!e.n)return;let s=(a-.5)*2*(n.a+n.Ri),o=.6*n.Ri,c=.5*Math.sqrt(n.gravity*n.Ri)*(t.slosh/100);for(let r=0;r<e.n;r++){let f=e.pos[2*r]-s,u=Math.exp(-(f*f)/(o*o));e.vel[2*r+1]-=c*u,e.vel[2*r]+=c*.4*u*Math.sign(f)}}function ao(e,t){let{hash:a,hx:n,hy:s,count:o,first:c,ids:r,x0:f,y0:u,cellIds:g}=t,{pos:l}=e,i=e.n;o.fill(0);for(let w=0;w<i;w++){let d=Math.floor((l[2*w]-f)*a),x=Math.floor((l[2*w+1]-u)*a);d=d<0?0:d>n-1?n-1:d,x=x<0?0:x>s-1?s-1:x;let q=d*s+x;g[w]=q,o[q]++}let p=0;for(let w=0;w<n*s;w++)p+=o[w],c[w]=p;c[n*s]=p;for(let w=0;w<i;w++)r[--c[g[w]]]=w;let b=2*t.r,R=b*b;for(let w=0;w<to;w++)for(let d=0;d<i;d++){let x=l[2*d],q=l[2*d+1],P=Math.floor((x-f)*a),E=Math.floor((q-u)*a),A=P-1>0?P-1:0,I=P+1<n-1?P+1:n-1,T=E-1>0?E-1:0,O=E+1<s-1?E+1:s-1;if(!(T>O))for(let h=A;h<=I;h++){let k=c[h*s+O+1];for(let y=c[h*s+T];y<k;y++){let v=r[y],M=l[2*v]-x,S=l[2*v+1]-q,C=M*M+S*S;if((v>d&!(C>R)&C!==0)===0)continue;let U=Math.sqrt(C),_=.5*(b-U)/U;x=Math.fround(x-M*_),q=Math.fround(q-S*_),l[2*d]=x,l[2*d+1]=q,l[2*v]+=M*_,l[2*v+1]+=S*_}}}}function ro(e,t){let{pos:a,vel:n}=e,s=t.Ri-t.r,o=s*s*(1-1e-6),c=t.a;for(let r=0;r<e.n;r++){let f=a[2*r],u=f<-c?-c:f>c?c:f,g=f-u,l=a[2*r+1];if(g*g+l*l<o)continue;let i=Math.hypot(g,l);if(i<=s)continue;let p=g/i,b=l/i;a[2*r]=u+p*s,a[2*r+1]=b*s;let R=n[2*r]*p+n[2*r+1]*b;R>0&&(n[2*r]-=R*p,n[2*r+1]-=R*b),n[2*r]*=.995,n[2*r+1]*=.995}}function xt(e,t,a){let{nx:n,ny:s,h:o,x0:c,y0:r,density:f}=e;f.fill(0);let u=1/o;for(let g=0;g<a;g++){let l=Y(t[2*g],c+o,c+(n-1)*o),i=Y(t[2*g+1],r+o,r+(s-1)*o),p=(l-c)*u-.5,b=(i-r)*u-.5,R=Math.min(Math.floor(p),n-2),w=Math.min(Math.floor(b),s-2),d=p-R,x=b-w;f[R*s+w]+=(1-d)*(1-x),f[(R+1)*s+w]+=d*(1-x),f[(R+1)*s+w+1]+=d*x,f[R*s+w+1]+=(1-d)*x}}function ft(e,t,a,n){let{nx:s,ny:o,h:c,x0:r,y0:f,u,v:g,du:l,dv:i,type:p,open:b}=t,{pos:R,vel:w,aff:d}=e,x=e.n,q=1/c;if(a){l.fill(0),i.fill(0),u.fill(0),g.fill(0);for(let A=0;A<s*o;A++)p[A]=b[A]?0:2;for(let A=0;A<x;A++){let I=Math.floor((R[2*A]-r)*q),T=Math.floor((R[2*A+1]-f)*q);I=I<0?0:I>s-1?s-1:I,T=T<0?0:T>o-1?o-1:T,p[I*o+T]===0&&(p[I*o+T]=1)}}let P=(s-1)*c,E=(o-1)*c;for(let A=0;A<2;A++){let I=A===0?0:.5*c,T=A===0?.5*c:0,O=A===0?u:g,h=A===0?l:i,k=A===0?o:1;for(let y=0;y<x;y++){let v=R[2*y]-r,M=R[2*y+1]-f;v=v<c?c:v>P?P:v,M=M<c?c:M>E?E:M;let S=Math.floor((v-I)*q),C=Math.floor((M-T)*q);S>s-2&&(S=s-2),C>o-2&&(C=o-2);let U=(v-I-S*c)*q,_=(M-T-C*c)*q,N=(1-U)*(1-_),ne=U*(1-_),K=U*_,be=(1-U)*_,ae=S*o+C,re=(S+1)*o+C,we=(S+1)*o+C+1,ie=S*o+C+1,se=4*y+2*A;if(a){let Q=w[2*y+A],le=d[se],ce=d[se+1],Z=S*c+I-v,he=C*c+T-M;O[ae]+=N*(Q+le*Z+ce*he),h[ae]+=N,O[re]+=ne*(Q+le*(Z+c)+ce*he),h[re]+=ne,O[we]+=K*(Q+le*(Z+c)+ce*(he+c)),h[we]+=K,O[ie]+=be*(Q+le*Z+ce*(he+c)),h[ie]+=be}else{let Q=p[ae]!==0||p[ae-k]!==0?1:0,le=p[re]!==0||p[re-k]!==0?1:0,ce=p[we]!==0||p[we-k]!==0?1:0,Z=p[ie]!==0||p[ie-k]!==0?1:0,he=Q*N+le*ne+ce*K+Z*be;if(he<=0)continue;w[2*y+A]=(Q*N*O[ae]+le*ne*O[re]+ce*K*O[we]+Z*be*O[ie])/he,Q&&le&&ce&&Z?(d[se]=n*q*((1-_)*(O[re]-O[ae])+_*(O[we]-O[ie])),d[se+1]=n*q*((1-U)*(O[ie]-O[ae])+U*(O[we]-O[re]))):(d[se]=0,d[se+1]=0)}}if(a){for(let y=0;y<s*o;y++)h[y]>0&&(O[y]/=h[y]);for(let y=0;y<s;y++)for(let v=0;v<o;v++){let M=y*o+v,S=p[M]===2;A===0&&(S||y>0&&p[(y-1)*o+v]===2)&&(u[M]=0),A===1&&(S||v>0&&p[y*o+v-1]===2)&&(g[M]=0)}}}}function io(e,t){let{nx:a,ny:n,u:s,v:o,type:c,open:r,density:f,rest:u,wet:g,wetOpen:l,wetPush:i}=e;e.prevU.set(s),e.prevV.set(o);let p=0;for(let b=1;b<a-1;b++)for(let R=1;R<n-1;R++){let w=b*n+R;if(c[w]!==1)continue;let d=r[w-n],x=r[w+n],q=r[w-1],P=r[w+1],E=d+x+q+P;if(E===0)continue;let A=6*p;g[p]=w,l[A]=d,l[A+1]=x,l[A+2]=q,l[A+3]=P,l[A+4]=E===3?0:1/E,l[A+5]=d&&x&&q&&P?15:0;let I=f[w]-u;i[p]=u>0&&I>0?.3*I*e.h/(u*t):NaN,p++}for(let b=0;b<eo;b++)for(let R=0;R<p;R++){let w=g[R],d=6*R,x=s[w+n]-s[w]+o[w+1]-o[w],q=i[R];q===q&&(x-=q);let P=l[d+4],E=(P>0?-x*P:-x/3)*oo;l[d+5]===15?(s[w]-=E,s[w+n]+=E,o[w]-=E,o[w+1]+=E):(s[w]-=l[d]*E,s[w+n]+=l[d+1]*E,o[w]-=l[d+2]*E,o[w+1]+=l[d+3]*E)}}function so(e,t,a){let n=Math.sqrt(t.gravity*t.Ri),s=t.a+.75*t.Ri,o=e.time;for(let c=0;c<a&&e.n<t.max;c++){let r=0;for(let i=0;i<6;i++){r=Pe(e);let p=.5+.5*Math.sin(2*Math.PI*(1.3*r+.35*o))*Math.sin(2*Math.PI*(.6*r-.21*o+.3));if(Pe(e)<.45+.55*p)break}let f=(r*2-1)*s,u=Math.max(0,Math.abs(f)-t.a),g=-Math.sqrt(Math.max(t.Ri*t.Ri-u*u,0)),l=e.n++;e.pos[2*l]=f,e.pos[2*l+1]=g+t.r*(1.2+1.6*Pe(e)),e.last[2*l]=e.pos[2*l],e.last[2*l+1]=e.pos[2*l+1],e.aff.fill(0,4*l,4*l+4),e.vel[2*l]=(Pe(e)-.5)*.2*n,e.vel[2*l+1]=n*(.14+.12*Pe(e))}}var Ue=2*Math.PI*3.5,lo=.45;function Ne(e,t,a,n,{held:s=!1,calm:o=!1}={}){e.pressSpeed+=(1936*((s?1:0)-e.press)-2*.9*44*e.pressSpeed)*t,e.press+=e.pressSpeed*t,e.growSpeed+=(Ue*Ue*((s?1:0)-e.grow)-2*lo*Ue*e.growSpeed)*t,e.grow+=e.growSpeed*t,e.time+=t,e.last.set(e.pos.subarray(0,2*e.n)),n.restLevel!==a.level&&(n.restLevel=a.level,n.restCount=a.level>0?ge(a,n).n:0);let c=n.restCount,r=e.n;if(e.phase==="filling"){e.manual||(e.progress=Math.max(e.progress,Y(e.time/a.fill)));let b=e.progress,R=(1-(1-b)**3)*(b<.06?b/.06*(2-b/.06):1),w=Y((b-ut)/(1-ut)),d=.5-.5*Math.cos(Math.PI*w),x=ht*R+(1-ht)*d;r=Math.round(e.start+(n.capacity-e.start)*x),e.brim=x,(b>=1||x>=.999)&&!e.manual&&Object.assign(e,{phase:"full",time:0})}else if(e.phase==="full")e.brim=1,e.time>=wt&&Object.assign(e,{phase:"sent",time:0});else if(e.phase==="sent"){if(e.seen=Math.max(0,1-e.time/Xt),e.seen===0&&e.n>c){let b=ge(a,n);Object.assign(e,{n:b.n,pos:b.pos,last:b.last,vel:b.vel,aff:b.aff})}e.time>=pt&&Object.assign(e,{phase:"idle",time:0,seen:1,brim:0})}let f=e.phase==="filling"||e.phase==="full"&&e.time<Vt+.15?1:e.phase==="sent"||e.phase==="full"?2:0;if(f!==e.label.to&&(e.label={from:e.label.t>=.5?e.label.to:e.label.from,to:f,t:0}),e.label.t=Math.min(1,e.label.t+t/Yt),o)return(e.phase==="filling"||e.phase==="idle"&&e.n!==c)&&(Ge(e,n,gt(n,(e.phase==="filling"?r/n.capacity:c/n.capacity)*ze)),e.last.set(e.pos.subarray(0,2*e.n))),e;if(e.phase==="filling"&&r>e.n&&so(e,n,Math.min(r-e.n,Math.ceil(n.capacity*t*1.5))),!e.n)return e;let u=a.viscosity/100,{pos:g,vel:l}=e,i=n.gravity*t,p=1-Math.min(.5,6*u*u*t*60)*t;for(let b=0;b<e.n;b++)l[2*b+1]-=i,l[2*b]*=p,l[2*b+1]*=p,g[2*b]+=l[2*b]*t,g[2*b+1]+=l[2*b+1]*t;return ao(e,n),ro(e,n),ft(e,n,!0),xt(n,e.pos,e.n),io(n,t),ft(e,n,!1,.7*(1-.8*u)),e}function vt(e,t){if(e.phase!=="idle"||e.label.t<1||Math.abs(e.press)>.001||Math.abs(e.grow)+Math.abs(e.growSpeed)*.05>.001)return!1;if(!(t.level>0))return e.n===0;for(let n=0;n<e.n;n++)if(Math.abs(e.vel[2*n])+Math.abs(e.vel[2*n+1])>4)return!1;return!0}var co=Array.from({length:13},(e,t)=>Math.exp(-.5*((t-6)/3)**2)),ho=Array.from({length:25},(e,t)=>Math.exp(-.5*((t-12)/4.2)**2));function kt(e,t,a,n,s,o,c=0){let r=e.field,{w:f,h:u,texel:g,data:l,tmp:i,across:p,down:b}=r;l.fill(0);let R=3.4*e.r,w=1/g,d=.9*Math.sqrt(e.gravity*e.Ri),x=R*w,q=R*R,P=0;r.white=!1;for(let A=0;A<n;A++){let I=s?s[2*A]+(t[2*A]-s[2*A])*o:t[2*A],T=s?s[2*A+1]+(t[2*A+1]-s[2*A+1])*o:t[2*A+1];if(c){let S=Math.hypot(a[2*A],a[2*A+1]),C=e.Ri-Math.hypot(I-Y(I,-e.a,e.a),T);P=c*Y((S-d)/d)*Y((C-2*e.r)/(2*e.r)),P&&(r.white=!0)}let O=(I-r.x0)*w,h=(T-r.y0)*w,k=Math.max(0,Math.ceil(O-x-.5)),y=Math.min(f-1,Math.floor(O+x-.5)),v=Math.max(0,Math.ceil(h-x-.5)),M=Math.min(u-1,Math.floor(h+x-.5));for(let S=k;S<=y;S++){let C=(S+.5-O)*g;p[S-k]=C*C}for(let S=v;S<=M;S++){let C=(S+.5-h)*g;b[S-v]=C*C}for(let S=v;S<=M;S++){let C=b[S-v],U=2*S*f;for(let _=k;_<=y;_++){let N=(p[_-k]+C)/q;if(N>=1)continue;let ne=(1-N)*(1-N),K=U+2*_;l[K]+=ne,P&&(l[K+1]+=ne*P)}}}let E=r.white?2:1;for(let A=0;A<3;A++)for(let I=0;I<E;I++){for(let T=0;T<u;T++){let O=2*T*f+I;for(let h=0;h<f;h++){let k=O+2*h,y=h>0?k-2:k,v=h<f-1?k+2:k;i[k]=.25*l[y]+.5*l[k]+.25*l[v]}}for(let T=0;T<u;T++){let O=2*T*f+I,h=T>0?-2*f:0,k=T<u-1?2*f:0;for(let y=0;y<f;y++){let v=O+2*y;l[v]=.25*i[v+h]+.5*i[v]+.25*i[v+k]}}}}function uo(e,t,a,n,s,o){let c=2*s+1;for(let r=0;r<n;r++){let f=r*a,u=0;for(let g=-s-1;g<s;g++)u+=e[f+(g<0?0:g>a-1?a-1:g)];for(let g=0;g<a;g++){let l=g+s,i=g-s-1;u+=e[f+(l>a-1?a-1:l)]-e[f+(i<0?0:i)],t[f+g]=u/c}}o.fill(0,0,a);for(let r=-s-1;r<s;r++){let f=(r<0?0:r>n-1?n-1:r)*a;for(let u=0;u<a;u++)o[u]+=t[f+u]}for(let r=0;r<n;r++){let f=(r+s>n-1?n-1:r+s)*a,u=(r-s-1<0?0:r-s-1)*a,g=r*a;for(let l=0;l<a;l++)o[l]+=t[f+l]-t[u+l],e[g+l]=o[l]/c}}function At(e,t,a=1){let n=t.field;e.n?kt(t,e.pos,e.vel,e.n,e.last,a,e.phase==="filling"?1:0):n.data.fill(0),e.n||n.thick.fill(0);let s=1/n.full;for(let h=0;h<n.w*n.h;h++)n.thick[h]=Math.min(1.5,n.data[2*h]*s);let o=Math.max(1,Math.round(1.6/n.texel*(t.R/42)*2));if(e.n)for(let h=0;h<3;h++)uo(n.thick,n.spare,n.w,n.h,o,n.sums);let c=n.out,r=e.n&&n.white;for(let h=0;h<n.w*n.h;h++)c[4*h]=n.data[2*h]*s,c[4*h+1]=r&&n.data[2*h]>1e-6?n.data[2*h+1]/n.data[2*h]:0,c[4*h+2]=n.thick[h];let{raw:f,top:u,broad:g,columns:l,shape:i}=n;u.fill(0);for(let h=0;h<n.w;h++){f[h]=-1e4;for(let k=n.h-1;k>0;k--){let y=c[4*(k*n.w+h)];if(y<.5)continue;let v=k<n.h-1?c[4*((k+1)*n.w+h)]:0;f[h]=n.y0+(k+.5+(y-.5)/Math.max(y-v,.001))*n.texel;break}}for(let h=0;h<n.w;h++){let k=0,y=0;for(let v=-6;v<=6;v++){let M=h+v<0?0:h+v>n.w-1?n.w-1:h+v;if(f[M]<-1e3)continue;let S=co[v+6];k+=f[M]*S,y+=S}u[4*h]=y>0&&f[h]>-1e3?k/y:-1e4}for(let h=0;h<n.w&&e.n;h++){if(u[4*h]>-1e3)continue;let k=Math.max(0,Math.abs(n.x0+(h+.5)*n.texel)-t.a);k<t.Ri&&(u[4*h]=-Math.sqrt(t.Ri*t.Ri-k*k))}for(let h=0;h<n.w;h++){let k=0,y=0;for(let v=-12;v<=12;v++){let M=h+v<0?0:h+v>n.w-1?n.w-1:h+v;if(u[4*M]<-1e3)continue;let S=ho[v+12];k+=u[4*M]*S,y+=S}g[h]=y>0&&u[4*h]>-1e3?k/y:-1e4}for(let h=1;h<n.w-1;h++){let k=g[h-1],y=g[h],v=g[h+1];u[4*h+1]=k>-1e3&&y>-1e3&&v>-1e3?(k-2*y+v)/(n.texel*n.texel):0}let p=0,b=0,R=0,w=0;for(let h=0;h<n.w;h++){let k=n.x0+(h+.5)*n.texel,y=Math.max(0,Math.abs(k)-t.a);if(y>=t.Ri)continue;let v=Math.sqrt(t.Ri*t.Ri-y*y),M=u[4*h]>-1e3?u[4*h]:-v;b+=2*v,l[4*p]=h,l[4*p+1]=k,l[4*p+2]=v,l[4*p+3]=M,p++,y===0&&(R+=M,w++)}R/=Math.max(w,1);let d=Math.max(0,1-e.brim),x=e.n&&e.brim>0?1-ct(.03,.1,d):0,q=e.time-(1-a)*J,P=.4*d*b/(2*t.a+t.Ri),E=2*Math.PI/(1.4*t.Ri),A=2*Math.PI/(.6*t.Ri);for(let h=0;h<p;h++){let k=l[4*h+1],y=l[4*h+3];i[h]=x>0?(1-x)*y+x*(R+P*(.65*Math.sin(E*k-2.1*q)+.35*Math.sin(A*k+3.3*q+1.7))):y}let I=h=>{let k=0;for(let y=0;y<p;y++){let v=l[4*y+2],M=i[y]+h+v;k+=M<0?0:M>2*v?2*v:M}return k},T=0;if(e.n&&e.brim>0&&b>0&&I(0)/b<e.brim){let h=0,k=2*t.Ri+3;e.brim>=1&&(h=k);for(let y=0;y<30&&k-h>.002;y++){let v=(h+k)/2;I(v)/b<e.brim?h=v:k=v}T=k}for(let h=0;h<n.w;h++)u[4*h+2]=-1e4;if(e.n)for(let h=0;h<p;h++)u[4*l[4*h]+2]=i[h]+T;let O=e.n&&b>0?I(T)/b:0;return{top:u,lift:T,lifted:T>0||x>0,close:e.n&&e.brim>0?ct(0,1,1-d/.03):0,seenFull:O,field:c,fieldSize:[n.w,n.h],fieldBox:[n.x0,n.y0,n.w*n.texel,n.h*n.texel],any:e.n>0,seen:e.seen,brim:e.brim,press:Y(e.press,-.2,1.2),grow:e.grow,pressedAt:e.pressedAt,label:e.label,phase:e.phase,fraction:e.n/t.capacity}}function He(e){return{lead:.7,press:.13,length:Math.max(e.interval,.83+e.fill+.4+wt+pt+1.2)}}function Rt(){let e="",t=0,a=null,n=new Map,s=60;return{at(o,c,r,f=1/0){if(!o.autoplay){let x=`${dt(o)}|rest`;return(x!==e||!a)&&(e=x,n=new Map,t=0,a=ge(o,c)),{st:a,t:1}}let{lead:u,press:g,length:l}=He(o),i=r-Math.floor(r/l)*l,p=Math.floor(i/J+1e-9),b=dt(o);if(b!==e&&(e=b,n=new Map,t=0,a=ge(o,c)),p<t){let x=Math.floor(p/s)*s,q=n.get(x);q?(a=Te(q),t=x):(a=ge(o,c),t=0)}let R=Math.round(u/J),w=Math.round((u+g)/J),d=f<1/0?performance.now()+f:1/0;for(;t<p;t++)if(t%s===0&&!n.has(t)&&n.set(t,Te(a)),t===R&&Fe(a,o,.56,c),t===w&&Le(a,o,c),Ne(a,J,o,c,{held:t>=R&&t<w}),t%4===3&&t+1<p&&performance.now()>d)return t++,{st:a,t:1,behind:t<p};return{st:a,t:(i-p*J)/J}}}}var fo=["width","height","thickness","level","viscosity","slosh","fill","interval","autoplay"],dt=e=>fo.map(t=>e[t]).join("|");var St={en:{busy:"Sending",done:"Sent"},de:{busy:"Wird gesendet",done:"Gesendet"},es:{busy:"Enviando",done:"Enviado"},fr:{busy:"Envoi en cours",done:"Envoy\xE9"},it:{busy:"Invio in corso",done:"Inviato"},ja:{busy:"\u9001\u4FE1\u4E2D",done:"\u9001\u4FE1\u6E08\u307F"},ko:{busy:"\uBCF4\uB0B4\uB294 \uC911",done:"\uBCF4\uB0C4"},pt:{busy:"Enviando",done:"Enviado"},zh:{busy:"\u6B63\u5728\u53D1\u9001",done:"\u5DF2\u53D1\u9001"}};function Mt(e){let t=String(e||"").toLowerCase().split(/[-_]/)[0];return St[t]||St.en}var Pt=e=>e.autoplay&&!(e.level>0)?He(e).length:null,Et=12;var po=new Set(["settings","previewId","playback","assets","embed","attach","editor","width","height"]),$e=e=>structuredClone(e),wo=0,Ie=(e,t=0,a=1)=>Math.min(a,Math.max(t,e)),mo=Math.PI*3/4,Ee=e=>[1,3,5].map(t=>parseInt(e.slice(t,t+2),16)/255),De=e=>e<=.04045?e/12.92:((e+.055)/1.055)**2.4;function qt(e,t,a){if(e===void 0)return{...t,playing:a?!1:t.playing};if(!e||typeof e!="object"||Object.keys(e).some(s=>!["playing","timeSeconds"].includes(s)))throw new RangeError("Invalid playback");let n={...t,...e};if(typeof n.playing!="boolean"||!Number.isFinite(n.timeSeconds)||n.timeSeconds<0)throw new RangeError("Invalid playback");return a&&(n.playing=!1),n}function Tt(e=[]){if(!Array.isArray(e)||e.length)throw new RangeError("This effect takes no files")}function Lt(e="canvas"){if(!oe.previewIds.includes(e))throw new RangeError("Unsupported preview");return e}async function Ft(e,t={}){if(!e?.ownerDocument?.defaultView||!e.isConnected)throw new TypeError("A connected browser host is required");let a=e.ownerDocument,n=a.defaultView,s=n.matchMedia("(prefers-reduced-motion: reduce)").matches,o=je(oe,t.settings),c=Lt(t.previewId);Tt(t.assets);let r=qt(t.playback,{playing:!0,timeSeconds:0},s),f=`${oe.id}-${++wo}`,u=a.createElement("div");u.dataset.uxpPilot=oe.id,u.style.cssText="position:relative;display:block;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent";let g=a.createElement("style");g.textContent=`[data-liquid-send="${f}"]{all:unset;box-sizing:border-box;position:absolute;cursor:pointer;border-radius:9999px;touch-action:manipulation}[data-liquid-send="${f}"]:focus-visible{outline:2px solid var(--uxp-liquid-send-ring);outline-offset:5px}[data-liquid-send-status="${f}"]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`;let l=a.createElement("canvas");l.setAttribute("aria-hidden","true"),l.style.cssText="position:absolute;display:block;pointer-events:none";let i=a.createElement("canvas");i.setAttribute("aria-hidden","true"),i.style.cssText="position:absolute;display:none;pointer-events:none";let p=a.createElement("button");p.type="button",p.dataset.liquidSend=f;let b=a.createElement("span");b.dataset.liquidSendStatus=f,b.setAttribute("role","status"),u.append(g,l,i,p,b),e.append(u);let R=()=>{u.style.background=o.page,u.style.setProperty("--uxp-liquid-send-ring",o.ink),p.setAttribute("aria-label",o.label.trim()||"Send")};R();let w="",d=null,x=m=>{let F=[m.width,m.height,m.thickness].join("|");return F!==w&&(w=F,d=mt(m)),d};x(o);let q=Rt(),P=null,E=!1,A=0,I={held:!1,calm:s},T=!1,O=!0,h=0,k=0,y="",v=0,M=null,S="idle",C=n.performance.now();function U(){let m=n.performance.now();r.playing&&(r.timeSeconds+=Math.max(0,m-C)/1e3),C=m}let _=(m=1/0)=>P?{st:P.st,t:Math.min(1,A/J),time:P.time+A}:{...q.at(o,d,r.timeSeconds,m),time:r.timeSeconds},N=null,ne=!1,K=!1,be=m=>{m.preventDefault(),K=!0,xe()},ae=()=>{T||(K=!1,N=null,re(),xe(),X())};function re(){if(!(N||ne))try{N=lt(l),l.addEventListener("webglcontextlost",be),l.addEventListener("webglcontextrestored",ae)}catch(m){ne=!0,console.warn(`${oe.id}: a plain button, without WebGL2 (${m.message})`)}}let we=()=>!!N&&!K;function ie(m,F,D){let j=Math.max(.2,Math.min(1,(m-24)/o.width,(F-24)/o.height)),L=o.width*j,B=o.height*j,W=Math.max(20,.62*B)+8,z=m/2,G=F/2,H=Math.floor((z-L/2-W)*D),$=Math.floor((G-B/2-W)*D),te=[H,$,Math.ceil((z+L/2+W)*D)-H,Math.ceil((G+B/2+W)*D)-$];return{fit:j,W:L,H:B,cx:z,cy:G,crop:te,ratio:D}}let se=a.createElement("canvas"),Q="";function le(m,F,D=0){let j=F.label.t>=1?1:Math.round(F.label.t*400)/400,B=o.percent&&(F.label.from===1||F.label.to===1)?F.phase==="filling"?Math.min(99,Math.floor(100*D)):100:0,W=[o.label,o.busyLabel,o.doneLabel,o.icon,o.percent,B,m.W,m.H,m.ratio,F.label.from,F.label.to,j].join("|");if(W===Q)return!1;Q=W;let z=[[o.label,o.icon],[o.busyLabel,o.percent?"percent":"none",B],[o.doneLabel,"done"]];return rt(se,{width:m.W,height:m.H,ratio:m.ratio,sets:z,label:{...F.label,t:j}}),!0}function ce(m,{st:F,t:D,time:j=0}){let L=At(F,d,D),B=d,W=m.fit*m.ratio,[z,G,H,$]=m.crop,te=2**((50-o.clarity)/25),ue=Ee(o.liquid).map(de=>Math.max(De(de),.002)**te),V=Ee(o.page),ke=o.shadow/100,ye=V.map(De).reduce((de,We,Ct)=>de+We*[.2126,.7152,.0722][Ct],0),me=Ee(o.liquid),Ce=Math.min(1,Math.max(0,5*(Math.max(...me)-Math.min(...me)-.1))),Ot=me.map(de=>De(de)*(1.3-.85*(o.clarity/100))*Ce*(1-Math.min(1,ye*4))**1.5),fe=B.R*W,Bt=le(m,F,L.seenFull);return{width:H,height:$,center:[m.cx*m.ratio-z,$-(m.cy*m.ratio-G)],press:Ie(L.press),grow:Math.abs(L.grow)<.002?1:1+.06*(o.grow/50)*L.grow,pressLight:o.pressLight/50*Ie(L.press),pressedAt:[(L.pressedAt-.5)*2*(B.a+B.Ri)*W,0],ratio:m.ratio,a:B.a*W,R:B.R*W,Ri:B.Ri*W,field:L.field,top:L.top.map((de,We)=>We%4===1?de/W:de*W),fieldSize:L.fieldSize,fieldBox:L.fieldBox.map(de=>de*W),seen:L.seen,close:L.close,lift:L.lifted?Math.max(L.lift*W,.001):0,bend:3.6*m.ratio*(o.refraction/50),foam:o.bubbles/55,line:o.meniscus/50,time:j%(Pt(o)??600),dispersion:o.dispersion/100*.6,tint:ue,glow:Ot,page:V.map(De),pageOut:V,ring:[.114*ke,.173*fe,.114*fe,.169*fe],shade:[.12*ke,.2*fe,.123*fe,0],shadeShape:[.134*fe,.7,.256*fe,3.66],edge:[.0586,.1364,Math.max(.0083*fe,.5*m.ratio)],pageDark:ye>.18?0:1,shadow:[.0432*ke,0,.287*fe,.181*fe],shine:o.reflectivity/50,light:mo,refraction:o.refraction/50,label:se,labelFresh:Bt,ink:Ee(o.ink),inkWet:Ee(o.inkWet),wordRefract:o.wordRefraction/100,wordDeform:o.wordDeformation/100,pose:L}}function Z(m,F){let D=ce(m,F),[,,j,L]=m.crop;if(we())return N.draw(D),l;i.width=j,i.height=L;let B=i.getContext("2d"),W=m.fit*m.ratio,z=[D.center[0]-D.a-D.R,L-D.center[1]-D.R,2*(D.a+D.R),2*D.R],[G,H]=D.pose.fieldSize,$=new ImageData(G,H);for(let ye=0;ye<H;ye++)for(let me=0;me<G;me++){let Ce=D.pose.field[4*((H-1-ye)*G+me)]*D.pose.seen;$.data[4*(ye*G+me)+3]=Math.round(255*Ie((Ce-.42)/.16))}let[te,ue,V,ke]=D.fieldBox;return it(B,{width:j,height:L,box:z,water:$,waterBox:[D.center[0]+te,L-D.center[1]-ue-ke,V,ke],colours:{page:o.page,liquid:o.liquid,ink:o.ink,inkWet:o.inkWet},label:se}),i}let he=()=>[u.clientWidth||e.clientWidth||480,u.clientHeight||e.clientHeight||320],qe=!1,Xe=!1;function Oe(m=1/0){if(T)return;U();let F=Math.min(3,n.devicePixelRatio||1),[D,j]=he();M=ie(D,j,F);let L=_(Xe?m:1/0);if(qe=!!L.behind,qe)return;let{st:B}=L,W=B.phase!=="idle"||B.n>0||Math.abs(B.press)>.001||Math.abs(B.grow)>1e-4||B.label.t<1,z=[D,j,F,v,...W?[B.phase,B.time,L.t,B.press,B.grow,B.label.t]:[]].join("|");if(z!==y){y=z,Xe=!0;let G=Z(M,L),[H,$,te,ue]=M.crop.map(V=>`${V/F}px`);Object.assign(G.style,{left:H,top:$,width:te,height:ue,display:"block"}),(G===l?i:l).style.display="none"}if(Object.assign(p.style,{left:`${(M.cx-M.W/2).toFixed(1)}px`,top:`${(M.cy-M.H/2).toFixed(1)}px`,width:`${M.W.toFixed(1)}px`,height:`${M.H.toFixed(1)}px`}),p.setAttribute("aria-busy",String(B.phase==="filling")),P&&B.phase!==S){S=B.phase;let G=Mt(a.documentElement.lang||n.navigator?.language),H=ue=>{let V=o[ue].trim();return V&&V!==oe.defaults[ue]?V:""},$=H("busyLabel")||G.busy,te=H("doneLabel")||G.done;b.textContent=S==="filling"?$:S==="sent"||S==="full"?te:""}}let xe=()=>{y="",Oe(Et),qe&&X()};function ve(){return P||(P={st:Te(q.at(o,d,r.timeSeconds).st),time:r.timeSeconds},A=0),P}let It=m=>Ie((m/(M?.fit||1)-o.width/2+d.a+d.Ri)/(2*(d.a+d.Ri))),Be=()=>p.disabled||p.getAttribute("aria-disabled")==="true";function Me(){E&&(E=!1,delete p.dataset.held,X())}function Dt(){ve(),Le(P.st,o,d)&&u.dispatchEvent(new n.CustomEvent("uxp-send",{bubbles:!0})),X()}let Ve={pointerdown(m){if(m.button!==0||Be())return;ve(),E=!0,p.dataset.held="";let F=p.getBoundingClientRect();Fe(P.st,o,It(m.clientX-F.left),d);try{p.setPointerCapture(m.pointerId)}catch{}X()},pointerup:Me,pointercancel:Me,lostpointercapture:Me,click(m){Be()||(m.preventDefault(),Dt())},keydown(m){m.key!==" "&&m.key!=="Enter"||m.repeat||Be()||(ve(),E=!0,Fe(P.st,o,.5,d),X())},keyup(m){(m.key===" "||m.key==="Enter")&&Me()},blur:Me};for(let[m,F]of Object.entries(Ve))p.addEventListener(m,F);function X(){h||T||!O||(h=n.requestAnimationFrame(Ye))}function Ye(m){if(h=0,T)return;let F=k?Math.min(.05,(m-k)/1e3):1/60;k=m,U();let D=!1;if(P){for(I={held:E,calm:s},A+=F,P.time+=F;A>=J;A-=J)Ne(P.st,J,o,d,I);(E||!vt(P.st,o))&&(D=!0)}Oe(Et),D||qe||r.playing?h=n.requestAnimationFrame(Ye):(k=0,A=0)}re();let Ke=new n.ResizeObserver(xe);Ke.observe(u);let Je=new n.IntersectionObserver(m=>{O=m.at(-1).isIntersecting,O?X():(n.cancelAnimationFrame(h),h=0,k=0)});Je.observe(u),Oe(),X(),s||u.animate?.([{opacity:0},{opacity:1}],{duration:350,easing:"ease-out"});let ee=()=>{if(T)throw new Error("Effect has been disposed")},Qe=Promise.resolve();function Ze(m){let F=Math.min(3,Math.max(1,Math.round(Number(m)||1))),[D,j]=he(),L=a.createElement("canvas");L.width=Math.max(1,Math.round(D*F)),L.height=Math.max(1,Math.round(j*F));let B=L.getContext("2d");B.fillStyle=o.page,B.fillRect(0,0,L.width,L.height),U();let W=ie(D,j,F),z=Z(W,{...q.at(o,d,r.timeSeconds),time:r.timeSeconds});return B.drawImage(z,W.crop[0],W.crop[1]),xe(),L}return{update(m={}){let F=Qe.then(async()=>{ee();let D=Object.hasOwn(m,"settings")?m.settings:Object.fromEntries(Object.entries(m).filter(([V])=>!po.has(V))),j=je(oe,{...o,...$e(D??{})}),L=Lt(m.previewId??c);U();let B=r.timeSeconds,W=qt(m.playback,r,s);Object.hasOwn(m,"assets")&&Tt(m.assets);let z=m.playback?.timeSeconds,G=Number.isFinite(z)&&(Math.abs(z-B)>.1||s&&z===0),H=j.autoplay!==o.autoplay,$=d,te=o.level;o=j,c=L,r=W,x(o);let ue=d!==$||o.level!==te;v++,R(),(G||H||ue)&&(P=null,A=0,S="idle",b.textContent=""),xe(),X()});return Qe=F.catch(()=>{}),F},snapshot(){return ee(),U(),{settings:$e(o),previewId:c,playback:{...r},assets:[]}},playbackTime(){return ee(),U(),{...r}},async renderSnapshot(){return ee(),Ze(1).toDataURL("image/png")},async exportPNG({pixelRatio:m=1}={}){ee();let F=Ze(m);return new Promise((D,j)=>F.toBlob(L=>L?D(L):j(new Error("PNG export failed")),"image/png"))},getCapabilities(){return $e(oe.capabilities)},send(){ee(),ve();let m=Le(P.st,o,d);return X(),m},progress(m){ee(),ve(),bt(P.st,Number(m)||0),X()},complete(){ee(),ve(),yt(P.st),X()},reset(){ee(),P={st:ge(o,d),time:r.timeSeconds},A=0,xe(),X()},loopSeconds(){return ee(),Pt(o)},phase(){return ee(),_().st.phase},dispose(){if(!T){T=!0,n.cancelAnimationFrame(h),Ke.disconnect(),Je.disconnect();for(let[m,F]of Object.entries(Ve))p.removeEventListener(m,F);l.removeEventListener("webglcontextlost",be),l.removeEventListener("webglcontextrestored",ae),N&&(K||N.dispose(),N.gl.getExtension("WEBGL_lose_context")?.loseContext()),u.remove()}}}}globalThis.__UXP_RUNTIME__={mount:Ft,definition:oe};export{oe as definition,Ft as mount};
+
+const host = document.getElementById("effect");
+host.addEventListener("click", (event) => {
+  if (event.target.closest("button[data-liquid-send]")) {
+    window.parent.postMessage("cim:open-consultation", "*");
+  }
+}, { capture: true });
+await Ft(host, {"settings":{"label":"Cotiza tu Proyecto","busyLabel":"Cotiza tu Proyecto","doneLabel":"Cotiza tu Proyecto","icon":"none","percent":false,"width":242,"height":84,"grow":50,"pressLight":50,"autoplay":true,"fill":2,"interval":4,"liquid":"#000000","level":0,"clarity":100,"viscosity":77,"meniscus":52,"bubbles":0,"slosh":15,"wordRefraction":52,"wordDeformation":0,"thickness":61,"refraction":75,"dispersion":70,"reflectivity":50,"shadow":50,"page":"#ffffff","ink":"#111111","inkWet":"#111111"},"previewId":"canvas","playback":{"playing":true,"timeSeconds":643.9388999998647},"assets":[]});
+window.parent.postMessage("cim:consultation-ready", "*");
+</script>
+</html>

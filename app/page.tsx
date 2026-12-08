@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowDown, ArrowUpRight, Plus } from "lucide-react"
@@ -58,6 +59,20 @@ const faqs = [
 
 export default function HomePage() {
   const [showAll, setShowAll] = useState(false)
+  const [effectReady, setEffectReady] = useState(false)
+  const consultationEffect = useRef<HTMLIFrameElement>(null)
+  const router = useRouter()
+
+  useEffect(() => {
+    function handleConsultationEffect(event: MessageEvent) {
+      if (event.source !== consultationEffect.current?.contentWindow) return
+      if (event.data === "cim:consultation-ready") setEffectReady(true)
+      if (event.data === "cim:open-consultation") router.push("/consulta", { scroll: false })
+    }
+
+    window.addEventListener("message", handleConsultationEffect)
+    return () => window.removeEventListener("message", handleConsultationEffect)
+  }, [router])
   const visibleProjects = showAll ? projects : projects.slice(0, 5)
   return (
     <div className="editorial">
@@ -81,6 +96,16 @@ export default function HomePage() {
           <Link className="hero-consultation" href="/consulta" scroll={false}>
             Cotiza tu proyecto
           </Link>
+          <iframe
+            ref={consultationEffect}
+            className="hero-consultation-effect"
+            data-ready={effectReady}
+            src="/consulta-liquid-glass.html"
+            title="Efecto del botón Cotiza tu proyecto"
+            sandbox="allow-scripts"
+            aria-hidden="true"
+            tabIndex={-1}
+          />
           <a className="hero-project" href="/proyectos/miguel-villavicencio"><span>PROYECTO DESTACADO</span>Miguel Villavicencio <ArrowUpRight size={16} aria-hidden="true" /></a>
           <a href="#proyectos" className="hero-explore" aria-label="Explorar los proyectos"><ArrowDown size={26} strokeWidth={1} aria-hidden="true" /></a>
           <span className="hero-index">01 / VILLAVICENCIO</span>

@@ -27,8 +27,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: clamp(56px, 5vw, 74px);
-  width: clamp(214px, 19vw, 284px);
+  min-height: 84px;
+  width: 242px;
   max-width: calc(100% - 32px);
   padding: 12px 20px;
   border: 1px solid rgb(255 255 255 / 50%);
@@ -55,6 +55,20 @@
   box-shadow: inset 0 1px 3px rgb(255 255 255 / 60%), 0 10px 26px rgb(0 0 0 / 33%);
 }
 .editorial .hero-consultation:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.hero-consultation-effect {
+  position: absolute;
+  z-index: 3;
+  top: 69%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 282px;
+  height: 112px;
+  border: 0;
+  clip-path: inset(14px 20px round 42px);
+  visibility: hidden;
+}
+.hero-consultation-effect[data-ready="true"] { visibility: visible; }
+.hero-consultation:focus-visible + .hero-consultation-effect { visibility: hidden; }
 .hero-picture, .hero-picture img, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-picture img { object-fit: cover; object-position: 50% 65%; }
 .hero-shade { background: #000; opacity: .26; pointer-events: none; }
