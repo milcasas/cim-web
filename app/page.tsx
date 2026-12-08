@@ -71,6 +71,7 @@ export default function HomePage() {
     }
 
     window.addEventListener("message", handleConsultationEffect)
+    consultationEffect.current?.contentWindow?.postMessage("cim:consultation-status", "*")
     return () => window.removeEventListener("message", handleConsultationEffect)
   }, [router])
   const visibleProjects = showAll ? projects : projects.slice(0, 5)
@@ -93,7 +94,7 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <Link className="hero-consultation" href="/consulta" scroll={false}>
+          <Link className="hero-consultation" data-effect-ready={effectReady} href="/consulta" scroll={false}>
             Cotiza tu proyecto
           </Link>
           <iframe
