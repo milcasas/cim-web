@@ -78,6 +78,9 @@ export default function HomePage() {
               </p>
             </div>
           </div>
+          <Link className="hero-consultation" href="/consulta" scroll={false}>
+            Cuéntanos tu proyecto <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
+          </Link>
           <a className="hero-project" href="/proyectos/miguel-villavicencio"><span>PROYECTO DESTACADO</span>Miguel Villavicencio <ArrowUpRight size={16} aria-hidden="true" /></a>
           <a href="#proyectos" className="hero-explore" aria-label="Explorar los proyectos"><ArrowDown size={26} strokeWidth={1} aria-hidden="true" /></a>
           <span className="hero-index">01 / VILLAVICENCIO</span>
