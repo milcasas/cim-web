@@ -16,6 +16,8 @@ export function CimAnalytics({ measurementId }: { measurementId: string }) {
 
   useEffect(() => {
     const analyticsWindow = window as GoogleTagWindow
+    const pageLocation = siteOrigin + pathname
+    const pageReferrer = document.referrer ? new URL(document.referrer).origin : ""
     if (!analyticsWindow.gtag) {
       const dataLayer = analyticsWindow.dataLayer ??= []
       analyticsWindow.gtag = function () {
@@ -24,15 +26,15 @@ export function CimAnalytics({ measurementId }: { measurementId: string }) {
       analyticsWindow.gtag("js", new Date())
       analyticsWindow.gtag("config", measurementId, {
         send_page_view: false,
+        page_location: pageLocation,
+        page_referrer: pageReferrer,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
       })
     }
 
-    analyticsWindow.gtag("event", "page_view", {
-      page_location: siteOrigin + pathname,
-      page_referrer: document.referrer ? new URL(document.referrer).origin : "",
-    })
+    analyticsWindow.gtag("set", { page_location: pageLocation, page_referrer: pageReferrer })
+    analyticsWindow.gtag("event", "page_view", { page_location: pageLocation, page_referrer: pageReferrer })
   }, [measurementId, pathname])
 
   return <Script src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} strategy="afterInteractive" />
